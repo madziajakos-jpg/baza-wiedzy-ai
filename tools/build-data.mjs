@@ -1,9 +1,10 @@
 // Buduje dane wyszukiwarki: data/docs.json, data/emb.bin, data/meta.json
 // + kopiuje model (onnx pocięty na części <50 MB) i pliki runtime do app/.
-// Użycie: node tools/build-data.mjs [--include-sensitive] [--kb ../kb]
+// Użycie: node tools/build-data.mjs --records zatwierdzone-notatki.json (lub starsze --kb ../kb).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { pipeline, env } from '@huggingface/transformers';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -12,7 +13,11 @@ const args = process.argv.slice(2);
 const INCLUDE_SENSITIVE = args.includes('--include-sensitive');
 const kbIdx = args.indexOf('--kb');
 const KB = kbIdx >= 0 ? path.resolve(args[kbIdx + 1]) : path.resolve(APP, '../kb');
+const recordsArg = args.indexOf('--records');
+if (recordsArg >= 0 && !args[recordsArg + 1]) throw new Error('Podaj plik rekordów po --records.');
+const recordsFile = recordsArg >= 0 ? path.resolve(args[recordsArg + 1]) : null;
 const MODEL = 'Xenova/multilingual-e5-small';
+const bundledModel = path.join(APP, 'models', MODEL);
 const MODEL_CACHE = path.join(here, '.cache-models');
 const PART_SIZE = 45 * 1024 * 1024;
 
@@ -23,6 +28,14 @@ for (const f of files) {
   const p = path.join(mdir, f);
   if (fs.existsSync(p)) continue;
   fs.mkdirSync(path.dirname(p), { recursive: true });
+  const local = path.join(bundledModel, f);
+  if (fs.existsSync(local)) { fs.copyFileSync(local, p); continue; }
+  const partsPath = path.join(bundledModel, 'onnx/parts.json');
+  if (f.endsWith('.onnx') && fs.existsSync(partsPath)) {
+    const { parts } = JSON.parse(fs.readFileSync(partsPath, 'utf8'));
+    for (const part of parts) fs.appendFileSync(p, fs.readFileSync(path.join(bundledModel, 'onnx', part)));
+    continue;
+  }
   console.log('pobieram', f);
   const r = await fetch(`https://huggingface.co/${MODEL}/resolve/main/${f}`);
   if (!r.ok) throw new Error('download failed ' + f);
@@ -30,12 +43,36 @@ for (const f of files) {
 }
 
 // ---------- 2. documents ----------
-const chunks = JSON.parse(fs.readFileSync(path.join(KB, 'chunks.json'), 'utf8'));
-const links = JSON.parse(fs.readFileSync(path.join(KB, 'links.json'), 'utf8'));
+const chunks = recordsFile ? [] : JSON.parse(fs.readFileSync(path.join(KB, 'chunks.json'), 'utf8'));
+const links = recordsFile ? [] : JSON.parse(fs.readFileSync(path.join(KB, 'links.json'), 'utf8'));
 const kept = chunks.filter(c => INCLUDE_SENSITIVE || !c.sensitive);
-console.log(`fragmenty: ${kept.length}/${chunks.length} (sensitive ${INCLUDE_SENSITIVE ? 'WŁĄCZONE' : 'pominięte'}), linki: ${links.length}`);
 
 const docs = [];
+if (recordsFile) {
+  const records = JSON.parse(fs.readFileSync(recordsFile, 'utf8'));
+  if (!Array.isArray(records) || !records.length) throw new Error('Plik musi zawierać co najmniej jedną zatwierdzoną notatkę.');
+  const used = new Set();
+  for (const record of records) {
+    const { title, text, prompt, url, src } = record;
+    if (typeof title !== 'string' || !title.trim() || typeof text !== 'string' || !text.trim())
+      throw new Error('Każda notatka musi mieć tytuł i treść.');
+    const key = title.trim().toLowerCase().replace(/\s+/g, ' ');
+    const id = 'notatka-' + createHash('sha256').update(key).digest('hex').slice(0, 20);
+    if (used.has(id)) throw new Error('Powtórzony tytuł: ' + title);
+    used.add(id);
+    if (url) {
+      const target = new URL(url);
+      if (target.protocol !== 'https:' || target.username || target.password ||
+          ['docs.google.com', 'drive.google.com'].includes(target.hostname))
+        throw new Error('Podaj publiczny adres źródła dla: ' + title);
+    }
+    if ([text, prompt].some(value => /https?:\/\/(?:docs|drive)\.google\.com(?:[/:?#]|$)/i.test(value || '')))
+      throw new Error('Usuń prywatny adres dokumentu z notatki: ' + title);
+    docs.push({ id, k: 'c', title: title.trim(), text: text.trim(), summary: text.trim().split('\n')[0],
+      ...(src ? { src } : {}), ...(prompt ? { prompt } : {}), ...(url ? { url } : {}) });
+  }
+}
+
 for (const c of kept) {
   docs.push({
     id: c.id, k: 'c', title: c.title, summary: c.summary, text: c.text, type: c.type,
@@ -62,7 +99,7 @@ for (const l of links) {
 
 const passage = d => d.k === 'l'
   ? `passage: ${d.title}. ${d.what ? d.what + '. ' : ''}${d.tags.join(', ')}. ${d.summary}. ${d.section}`
-  : `passage: ${d.title}. ${d.section ? d.section.split(' › ').slice(-1)[0] + '. ' : ''}${d.text}`;
+  : `passage: ${d.title}. ${d.section ? d.section.split(' › ').slice(-1)[0] + '. ' : ''}${d.text}${d.prompt ? ' Prompt do skopiowania: ' + d.prompt : ''}`;
 
 // ---------- 3. embeddings ----------
 env.allowRemoteModels = false;
@@ -92,14 +129,15 @@ fs.mkdirSync(D, { recursive: true });
 // binary: [Float32 scales * N][Int8 emb * N*DIM]
 const buf = Buffer.concat([Buffer.from(scales.buffer), Buffer.from(emb.buffer)]);
 fs.writeFileSync(path.join(D, 'emb.bin'), buf);
-fs.writeFileSync(path.join(D, 'docs.json'), JSON.stringify(docs));
+fs.writeFileSync(path.join(D, 'docs.json'), JSON.stringify(docs, null, 2) + '\n');
 const version = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
 fs.writeFileSync(path.join(D, 'meta.json'), JSON.stringify({
-  version, model: MODEL, dim: DIM, count: docs.length, chunks: kept.length, links: links.length,
+  version, model: MODEL, dim: DIM, count: docs.length, chunks: recordsFile ? docs.length : kept.length, links: links.length,
   includeSensitive: INCLUDE_SENSITIVE, queryPrefix: 'query: ',
-}, null, 1));
+}, null, 1) + '\n');
 
 // ---------- 5. model files into app/models (onnx split) ----------
+if (!recordsFile) {
 const outM = path.join(APP, 'models', MODEL);
 fs.rmSync(outM, { recursive: true, force: true });
 fs.mkdirSync(path.join(outM, 'onnx'), { recursive: true });
@@ -120,8 +158,10 @@ const dist = path.join(here, 'node_modules/@huggingface/transformers/dist');
 for (const f of ['transformers.min.js', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm'])
   fs.copyFileSync(path.join(dist, f), path.join(V, f));
 
+}
+
 // ---------- 7. bump service worker version (so phones fetch the new data/app) ----------
 const swPath = path.join(APP, 'sw.js');
-fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace(/const VERSION = '[^']*';/, `const VERSION = 'v3-${version}';`));
+fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace(/const VERSION = '[^']*';/, `const VERSION = 'v4-${version}';`));
 
 console.log(`OK: ${docs.length} dokumentów, emb.bin ${(buf.length / 1024).toFixed(0)} KB, wersja ${version}`);

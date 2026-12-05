@@ -4,7 +4,6 @@ compatibility_date = "2024-11-01"
 workers_dev = true
 
 [vars]
-MODEL = "gpt-4.1-mini"
 MONTHLY_BUDGET_USD = "1.00"
 
 # KV na licznik wydatków i limit zapytań (id uzupełnione po `wrangler kv namespace create BUDGET`)
@@ -12,3 +11,11 @@ MONTHLY_BUDGET_USD = "1.00"
 binding = "BUDGET"
 id = "deef00f5e29e4c2f9164c37aa80cadc1"
 preview_id = "deef00f5e29e4c2f9164c37aa80cadc1"
+
+[[durable_objects.bindings]]
+name = "USAGE_LEDGER"
+class_name = "UsageLedger"
+
+[[migrations]]
+tag = "v2-generation-ledger"
+new_sqlite_classes = ["UsageLedger"]

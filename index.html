@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#160e0c" />
-  <meta name="description" content="Baza wiedzy AI – notatki Magdy z kursów, wyszukiwarka po znaczeniu, pomysły i odznaki." />
+  <meta name="theme-color" content="#f7f4e9" />
+  <meta name="description" content="Praktyczna pomoc w korzystaniu z ChatGPT, Gemini i Groka." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Baza AI" />
   <title>Baza wiedzy AI</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -14,69 +14,32 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="preload" href="fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/LuckiestGuy-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/gen.css" />
 </head>
 <body>
   <div class="app" id="app" data-view="szukaj">
-    <svg class="light-cord" viewBox="0 0 390 28" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M0 10 C 30 22, 50 4, 80 12 S 130 22, 160 10 S 220 4, 250 14 S 310 22, 340 8 S 375 16, 390 10" stroke="#3a2a18" stroke-width="1.6"/>
-    </svg>
-    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-    <div class="deco" aria-hidden="true">
-      <svg class="splatter s1" viewBox="0 0 140 140">
-        <circle cx="50" cy="60" r="28" fill="#ff3dae"/><circle cx="78" cy="48" r="16" fill="#3cefff"/>
-        <circle cx="40" cy="88" r="10" fill="#c6ff3a"/><circle cx="92" cy="80" r="7" fill="#ff3dae"/>
-        <circle cx="30" cy="40" r="6" fill="#3cefff"/><circle cx="18" cy="70" r="4" fill="#c6ff3a"/>
-      </svg>
-      <svg class="splatter s2" viewBox="0 0 160 160">
-        <circle cx="100" cy="70" r="36" fill="#3cefff"/><circle cx="70" cy="100" r="20" fill="#c6ff3a"/><circle cx="120" cy="110" r="12" fill="#ff3dae"/>
-      </svg>
-      <svg class="plant" viewBox="0 0 90 150">
-        <path d="M48 0 C48 20, 52 30, 46 48 C42 62, 58 70, 50 90 C46 102, 40 110, 44 128" stroke="#2a1c12" stroke-width="2" fill="none"/>
-        <path d="M46 48 C28 44, 18 58, 30 68 C42 76, 52 62, 46 48Z" fill="#2f6b3a" stroke="#140c0a" stroke-width="1.6"/>
-        <path d="M50 70 C66 62, 82 74, 70 86 C58 96, 46 80, 50 70Z" fill="#3f8a48" stroke="#140c0a" stroke-width="1.6"/>
-        <path d="M50 90 C36 88, 26 104, 40 112 C52 118, 58 100, 50 90Z" fill="#246332" stroke="#140c0a" stroke-width="1.6"/>
-        <path d="M44 118 C54 114, 70 126, 58 136 C46 144, 38 126, 44 118Z" fill="#3f8a48" stroke="#140c0a" stroke-width="1.6"/>
-      </svg>
-      <svg class="plant-left" viewBox="0 0 80 130">
-        <path d="M40 0 C40 30, 30 50, 38 80 C42 98, 28 110, 34 130" stroke="#2a1c12" stroke-width="2" fill="none"/>
-        <path d="M38 50 C22 48, 12 64, 26 72 C38 78, 46 58, 38 50Z" fill="#2f6b3a" stroke="#140c0a" stroke-width="1.6"/>
-        <path d="M38 80 C54 74, 68 88, 54 98 C42 106, 30 88, 38 80Z" fill="#3f8a48" stroke="#140c0a" stroke-width="1.6"/>
-      </svg>
-      <svg class="star-stickers" viewBox="0 0 24 24">
-        <polygon points="12,1 15,8 22,9 17,14 18,21 12,17.5 6,21 7,14 2,9 9,8" fill="#c6ff3a" stroke="#140c0a" stroke-width="1.4" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
     <div class="top">
-      <div class="logo">
-        <svg class="logo-mark" viewBox="0 0 38 38" aria-hidden="true">
-          <defs><radialGradient id="lampGlow" cx="40%" cy="35%"><stop offset="0%" stop-color="#ffe9b8"/><stop offset="55%" stop-color="#ffc25a"/><stop offset="100%" stop-color="#e08920"/></radialGradient></defs>
-          <circle cx="19" cy="19" r="17.5" fill="url(#lampGlow)" stroke="#140c0a" stroke-width="1.5"/>
-          <ellipse cx="14" cy="16.5" rx="2.2" ry="2.8" fill="#140c0a"/><ellipse cx="24" cy="16.5" rx="2.2" ry="2.8" fill="#140c0a"/>
-          <circle cx="14.8" cy="15.5" r=".9" fill="#fff"/><circle cx="24.8" cy="15.5" r=".9" fill="#fff"/>
-          <ellipse cx="10.5" cy="21" rx="2.3" ry="1.3" fill="#ff3dae" opacity=".55"/><ellipse cx="27.5" cy="21" rx="2.3" ry="1.3" fill="#ff3dae" opacity=".55"/>
-          <path d="M14 22 Q19 29 24 22 Z" fill="#ff3dae" stroke="#140c0a" stroke-width="1.3" stroke-linejoin="round"/>
-          <circle cx="28.5" cy="10" r="3.2" fill="#3cefff" stroke="#140c0a" stroke-width="1.3"/>
-        </svg>
-        <div class="wordmark">
-          <div class="brand">Baza wiedzy <span class="ai">AI</span></div>
-          <div class="tag">twoje notatki, pod ręką</div>
-        </div>
-      </div>
-      <button class="sticker-chip" id="topChip" type="button">PWA</button>
+      <a class="logo" href="#szukaj">
+        <span class="logo-stamp" aria-hidden="true">✦</span>
+        <span class="brand">Baza wiedzy <span>AI</span></span>
+      </a>
+      <a class="author-link" href="#autorka">O autorce</a>
     </div>
 
     <!-- ============ SZUKAJ ============ -->
     <section class="view" id="view-szukaj" aria-label="Szukaj">
+      <div class="hero" id="hero">
+        <div class="hero-copy"><h1>AI znów ma fantazję?<br><span>Spokojnie, ogarniemy.</span></h1>
+          <p>Wpisz pytanie albo opisz, co się stało.</p>
+        </div>
+        <img src="img/hero.webp" alt="" width="360" height="360" fetchpriority="high">
+      </div>
       <div class="search-wrap">
         <form class="search-bar" role="search" id="searchForm" autocomplete="off">
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#1a130f" stroke-width="2.3"/><path d="M15.5 15.5 L20.5 20.5" stroke="#1a130f" stroke-width="2.3" stroke-linecap="round"/></svg>
-          <input class="q" id="q" type="search" enterkeyhint="search" placeholder="Czego dziś szukasz?" aria-label="Szukaj w notatkach" />
+          <input class="q" id="q" type="search" enterkeyhint="search" placeholder="Szukaj w bazie wiedzy" aria-label="Szukaj w notatkach" />
           <button type="button" class="clear-btn" id="clearQ" aria-label="Wyczyść" hidden>
             <svg class="clear-ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1a130f" stroke-width="1.8"/><path d="M8.5 8.5 L15.5 15.5 M15.5 8.5 L8.5 15.5" stroke="#1a130f" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
@@ -89,53 +52,78 @@
       <main class="content" id="results" aria-live="polite"></main>
     </section>
 
-    <!-- ============ POMYSŁY ============ -->
-    <section class="view" id="view-pomysly" aria-label="Pomysły" hidden>
+    <section class="view" id="view-notatki" aria-label="Notatki" hidden>
       <main class="content">
-        <div class="page-title"><h1>Pomysły</h1><span class="sub">małe kroki, wielkie fanfary</span></div>
-        <form class="idea-add" id="ideaForm" autocomplete="off">
-          <input id="ideaInput" type="text" maxlength="140" placeholder="Nowy pomysł… np. zrobić quiz o agentach" aria-label="Nowy pomysł" />
-          <button type="submit" class="btn primary big" aria-label="Dodaj pomysł">+ Dodaj</button>
+        <div class="page-title"><h1>Moje notatki</h1></div>
+        <form class="note-form" id="noteForm">
+          <label for="noteInput">Co chcesz zapamiętać?</label>
+          <textarea id="noteInput" rows="3" maxlength="12000" required></textarea>
+          <div class="note-actions"><button type="submit" class="btn primary" id="noteSubmit">Dodaj notatkę</button><button type="button" class="btn" id="noteCancel" hidden>Anuluj</button></div>
         </form>
-        <div id="ideasActive"></div>
-        <div class="section-label done-label" id="doneLabel" hidden><span>🏆 Ukończone</span><span class="bar"></span><span class="done-count" id="doneCount"></span></div>
-        <div id="ideasDone"></div>
+        <div id="notesList"></div>
       </main>
     </section>
 
-    <!-- ============ ODZNAKI ============ -->
-    <section class="view" id="view-odznaki" aria-label="Odznaki" hidden>
-      <main class="content" id="badges"></main>
+    <section class="view" id="view-autorka" aria-label="O autorce" hidden>
+      <main class="content"><div class="page-title"><h1>O autorce</h1></div>
+        <p class="author-credit">Pomysł i wykonanie: Magdalena Sierocińska</p>
+        <div id="badges"></div>
+      </main>
     </section>
 
-    <!-- ============ MATERIAŁY ============ -->
-    <section class="view" id="view-materialy" aria-label="Moje materiały" hidden>
+    <section class="view" id="view-materialy" aria-label="Materiały" hidden>
       <main class="content" id="materials"></main>
     </section>
 
+    <section class="view" id="view-pomoc" aria-label="Pomoc" hidden>
+      <main class="content">
+        <div class="page-title"><h1>Pomoc</h1></div>
+        <div class="help-grid">
+          <details class="help-card"><summary>ChatGPT</summary>
+            <a href="https://status.openai.com/" target="_blank" rel="noopener">Sprawdź, czy ChatGPT ma awarię</a>
+            <a href="https://help.openai.com/en/articles/6614161-how-can-i-contact-support" target="_blank" rel="noopener">Skontaktuj się z pomocą OpenAI</a>
+          </details>
+          <details class="help-card"><summary>Gemini</summary>
+            <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener">Sprawdź status Gemini w panelu Google</a>
+            <a href="https://support.google.com/gemini/answer/13275746?hl=pl" target="_blank" rel="noopener">Zgłoś problem z Gemini</a>
+          </details>
+          <details class="help-card"><summary>Grok</summary>
+            <a href="https://status.x.ai/" target="_blank" rel="noopener">Sprawdź, czy Grok ma awarię</a>
+            <a href="https://x.ai/legal/faq" target="_blank" rel="noopener">Skontaktuj się z pomocą Groka</a>
+          </details>
+        </div>
+        <details class="help-card troubleshooting"><summary>AI odpowiada od rzeczy</summary>
+          <p>Wróć do rozmowy i poproś o podanie podstaw odpowiedzi. Otwórz też źródła i sprawdź, czy potwierdzają to, co podaje model.</p>
+          <button type="button" class="btn" id="copyCheckPrompt">Kopiuj prompt</button>
+        </details>
+        <details class="help-card"><summary>Jak zainstalować aplikację</summary>
+          <p>Na iPhonie otwórz stronę w Safari, wybierz „Udostępnij”, a następnie „Do ekranu początkowego”. Na Androidzie otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
+          <button type="button" class="btn" id="installApp" hidden>Zainstaluj</button>
+        </details>
+        <details class="backup help-card">
+          <summary>Kopia zapasowa</summary>
+          <p>Przenieś swoje notatki i materiały na inny telefon albo zachowaj kopię na później.</p>
+          <div class="backup-actions">
+            <button type="button" class="btn" id="exportBackup">Zapisz kopię zapasową</button>
+            <button type="button" class="btn" id="importBackup">Wczytaj kopię zapasową</button>
+            <input type="file" id="backupFile" accept=".json,application/json" hidden>
+          </div>
+          <p id="backupStatus" role="status" hidden></p>
+        </details>
+      </main>
+    </section>
+
     <nav class="nav" aria-label="Menu">
-      <a href="#szukaj" class="active" data-tab="szukaj">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2.2"/><path d="M15.3 15.3 L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        Szukaj
-      </a>
-      <a href="#pomysly" data-tab="pomysly">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6 M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6.2 6.2 0 0 1 3.8 11.1c-.7.6-1.1 1.3-1.2 2.1H9.4c-.1-.8-.5-1.5-1.2-2.1A6.2 6.2 0 0 1 12 3z" stroke="currentColor" stroke-width="2"/></svg></span>
-        Pomysły
-      </a>
-      <a href="#odznaki" data-tab="odznaki">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10" r="6.2" stroke="currentColor" stroke-width="2"/><path d="M8.2 15.2 L7 21 l5-2.4 L17 21 l-1.2-5.8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-        Odznaki
-      </a>
-      <a href="#materialy" data-tab="materialy">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="12" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 3.5v16" stroke="currentColor" stroke-width="2"/><path d="M19.5 6.5v13.5a1 1 0 0 1-1 1H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.5 2.5l.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="currentColor"/></svg></span>
-        Materiały
-      </a>
+      <a href="#szukaj" data-tab="szukaj"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg>Szukaj</a>
+      <a href="#notatki" data-tab="notatki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM8 9h8m-8 4h8m-8 4h5"/></svg>Notatki</a>
+      <a href="#materialy" data-tab="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16m-11 5h6"/></svg>Materiały</a>
+      <a href="#pomoc" data-tab="pomoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.1 2.4c-1 .6-1.4 1-1.4 2.1M12 17h.01"/></svg>Pomoc</a>
     </nav>
 
     <!-- multi-select bar -->
     <div class="select-bar" id="selectBar" hidden>
       <span class="sb-count" id="sbCount">Wybrano 0</span>
-      <button class="btn primary" id="sbMerge" type="button">✨ Połącz w instrukcję</button>
+      <button class="btn primary" id="sbMerge" type="button">Utwórz materiał</button>
       <button class="btn" id="sbCancel" type="button">Anuluj</button>
     </div>
   </div>
@@ -154,10 +142,11 @@
     </div>
   </div>
 
-  <div class="overlay sheet-overlay" id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="overlay sheet-overlay" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet">
       <div class="sheet-grip"></div>
       <div class="sheet-title" id="sheetTitle"></div>
+      <button class="btn sheet-cancel" data-close type="button">Wróć</button>
       <div class="sheet-actions" id="sheetActions"></div>
     </div>
   </div>
@@ -232,7 +221,7 @@
       <div class="big-emoji">🙈</div>
       <h2 id="genErrTitle">Ups</h2>
       <p id="genErrText"></p>
-      <div class="dialog-actions"><button type="button" class="btn primary" id="genErrOk">Rozumiem</button></div>
+      <div class="dialog-actions"><button type="button" class="btn" id="genErrFree" hidden>Użyj darmowego modelu</button><button type="button" class="btn primary" id="genErrOk">Rozumiem</button></div>
     </div>
   </div>
 

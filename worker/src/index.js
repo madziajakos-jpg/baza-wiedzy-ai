@@ -1,18 +1,12 @@
-// Baza wiedzy AI – proxy do OpenAI (Cloudflare Worker).
-// Klucz OpenAI jest TYLKO w sekrecie Workera (env.OPENAI_API_KEY) – nigdy w kodzie ani w repo.
-
-const ALLOWED_ORIGINS = ['https://madziajakos-jpg.github.io'];
+const PRODUCTION_ORIGIN = 'https://madziajakos-jpg.github.io';
+const MAX_SOURCES = 12;
 const MAX_INPUT_CHARS = 24000;
-const MAX_OUTPUT_TOKENS = 2500;
-const RATE_PER_HOUR = 20;
-// USD za 1 mln tokenów [wejście, wyjście]
-const PRICES = {
-  'gpt-4o-mini': [0.15, 0.60],
-  'gpt-4.1-mini': [0.40, 1.60],
-  'gpt-4.1-nano': [0.10, 0.40],
-  'gpt-5-mini': [0.25, 2.00],
-};
-const KINDS = ['instrukcja', 'lekcja', 'prezentacja', 'fiszki', 'test'];
+const MAX_OUTPUT = 2800;
+const FREE_MODEL = 'openai/gpt-oss-20b';
+const PAID_MODEL = 'gpt-4.1-mini';
+const OPENAI_QUOTA = new Set(['insufficient_quota', 'credit_balance_exhausted', 'organization_usage_limit_exceeded', 'project_budget_exceeded', 'billing_hard_limit_reached']);
+
+const KINDS = ['instrukcja', 'lekcja', 'prezentacja'];
 
 // ---------- JSON schemas (Structured Outputs, strict) ----------
 const S = {
@@ -36,28 +30,18 @@ const SCHEMAS = {
     title: S.str, subtitle: S.str,
     slides: S.arr(S.obj({ title: S.str, bullets: S.arr(S.str), note: S.str })),
   }),
-  fiszki: S.obj({
-    title: S.str,
-    cards: S.arr(S.obj({ q: S.str, a: S.str })),
-  }),
-  test: S.obj({
-    title: S.str,
-    questions: S.arr(S.obj({ q: S.str, options: S.arr(S.str), correct: { type: 'integer' }, explanation: S.str })),
-  }),
 };
 const KIND_RULES = {
-  instrukcja: 'Zrób praktyczną INSTRUKCJĘ krok po kroku: "intro" (1–2 zdania: co osiągniesz), "steps" – 4–12 ponumerowanych kroków w kolejności wykonywania (krótki tytuł + konkretny opis, co kliknąć/napisać/zrobić), "tips" – 0–4 krótkie wskazówki lub ostrzeżenia wynikające z materiału.',
-  lekcja: 'Zrób krótką LEKCJĘ: "intro" (po co to umieć), "sections" – 3–6 sekcji z nagłówkiem i treścią (2–5 zdań, prosto, z przykładem z materiału jeśli jest), "questions" – 2–3 pytania sprawdzające z krótką odpowiedzią, "summary" – 1–3 zdania podsumowania.',
-  prezentacja: 'Zrób PREZENTACJĘ: "subtitle" (1 zdanie), "slides" – 5–10 slajdów, każdy z tytułem, 2–5 krótkimi punktami (max ~12 słów każdy) i "note" – 1 zdanie notatki dla prowadzącej (może być pusta).',
-  fiszki: 'Zrób FISZKI do nauki: "cards" – 6–14 par pytanie/odpowiedź. Pytanie krótkie, odpowiedź zwięzła (1–2 zdania). Każda fiszka o innej rzeczy.',
-  test: 'Zrób TEST jednokrotnego wyboru: "questions" – 5–10 pytań, każde z 3–4 odpowiedziami w "options", "correct" = indeks poprawnej odpowiedzi (od 0), "explanation" – 1–2 zdania, dlaczego tak (na podstawie materiału). Rozkładaj poprawne odpowiedzi na różne pozycje, błędne odpowiedzi mają być wiarygodne, ale jednoznacznie błędne według materiału.',
+  instrukcja: 'Zrób praktyczną INSTRUKCJĘ krok po kroku: "intro" (1–2 zdania: co osiągniesz), "steps" – 2–8 ponumerowanych kroków w kolejności wykonywania (krótki tytuł + konkretny opis, co kliknąć/napisać/zrobić), "tips" – 0–4 krótkie wskazówki lub ostrzeżenia wynikające z materiału.',
+  lekcja: 'Zrób krótką LEKCJĘ: "intro" (po co to umieć), "sections" – 2–5 sekcji z nagłówkiem i treścią (2–5 zdań, prosto, z przykładem z materiału jeśli jest), "questions" – 2–3 konkretne pytania sprawdzające z odpowiedzią w 1–2 zdaniach. Sprawdzaj zrozumienie lub zastosowanie wiedzy, bez pytań o treść danej notatki z nazwy i bez przytaczania całej notatki. Jeśli materiały się uzupełniają, co najmniej jedno pytanie niech łączy informacje z dwóch materiałów. Zachowuj zastrzeżenia źródeł, np. „może” i „nie zawsze”. "summary" – 1–3 zdania podsumowania.',
+  prezentacja: 'Zrób PREZENTACJĘ: "subtitle" (1 zdanie), "slides" – 3–7 slajdów, każdy z tytułem, 2–4 krótkimi punktami (max ~12 słów każdy) i "note" – 1 zdanie notatki dla prowadzącej (może być pusta).',
 };
 
 function systemPrompt(kind, n) {
   return [
-    'Jesteś pomocną nauczycielką, która robi materiały do nauki dla Magdy (nie jest programistką) z JEJ WŁASNYCH notatek o AI.',
+    'Przygotowujesz praktyczne materiały z zatwierdzonych notatek o AI dla początkujących.',
     'ZASADY: 1) Korzystaj WYŁĄCZNIE z treści materiałów podanych przez użytkowniczkę. Nie dodawaj faktów, liczb, nazw ani kroków spoza nich. Jeśli czegoś brakuje – pomiń to, nie zgaduj.',
-    '2) Pisz po polsku, prosto i ciepło, bez żargonu (trudne pojęcie wyjaśnij jednym zdaniem). Zwracaj się do niej w formie żeńskiej ("zrobisz", "nauczyłaś się").',
+    '2) Pisz po polsku, prosto i ciepło, bez żargonu (trudne pojęcie wyjaśnij jednym zdaniem). Pisz bezpośrednio do czytelnika.',
     n > 1 ? `3) Dostajesz ${n} materiały – połącz je w JEDNĄ logiczną całość w sensownej kolejności, usuń powtórzenia (to samo powiedziane dwa razy podaj raz).` : '3) Uporządkuj materiał logicznie i usuń powtórzenia.',
     '4) Tekst w polach jest zwykłym tekstem (bez Markdown, bez gwiazdek). "title" – krótki, chwytliwy tytuł.',
     KIND_RULES[kind],
@@ -65,115 +49,203 @@ function systemPrompt(kind, n) {
   ].join('\n');
 }
 
-// ---------- helpers ----------
-// EXTRA_ORIGINS – tylko do testów lokalnych (.dev.vars), na produkcji puste.
-let EXTRA = [];
-const isAllowed = (origin) => ALLOWED_ORIGINS.includes(origin) || EXTRA.includes(origin);
-function corsHeaders(origin) {
-  const h = { 'Vary': 'Origin', 'Cache-Control': 'no-store' };
-  if (isAllowed(origin)) {
-    h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
-    h['Access-Control-Allow-Headers'] = 'Content-Type';
-    h['Access-Control-Max-Age'] = '86400';
-  }
-  return h;
+function response(body, status = 200, origin = '') {
+  const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8', Vary: 'Origin' };
+  if (origin) Object.assign(headers, {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Max-Age': '600',
+  });
+  return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
-const json = (obj, status, origin) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(origin) } });
-const fail = (status, code, message, origin, extra = {}) => json({ ok: false, code, message, ...extra }, status, origin);
-const monthKey = () => 'spend:' + new Date().toISOString().slice(0, 7);
-const budgetUsd = (env) => Number(env.MONTHLY_BUDGET_USD || '1.00');
-async function getSpent(env) { return Number(await env.BUDGET.get(monthKey())) || 0; } // micro-dollars
-function costMicro(model, usage) {
-  const [pi, po] = PRICES[model] || [0.6, 2.4];
-  return Math.ceil((usage.prompt_tokens || 0) * pi + (usage.completion_tokens || 0) * po); // tokens * $/1M = micro$
-}
+const fail = (status, code, message, origin) => response({ ok: false, code, message }, status, origin);
 
-async function status(env, origin) {
-  const spent = await getSpent(env), cap = budgetUsd(env) * 1e6;
-  return json({ ok: true, model: env.MODEL, month: monthKey().slice(6), budget_usd: budgetUsd(env),
-    spent_usd: +(spent / 1e6).toFixed(4), remaining_usd: +(Math.max(0, cap - spent) / 1e6).toFixed(4),
-    rate_limit_per_hour: RATE_PER_HOUR, max_input_chars: MAX_INPUT_CHARS }, 200, origin);
+async function invitationHash(request, env) {
+  const header = request.headers.get('Authorization');
+  if (header === null) return null;
+  const token = header.match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1];
+  if (!token) return '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  const hash = [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, '0')).join('');
+  const allowed = (env.PAID_INVITE_HASHES || '').split(/[,\s]+/).filter(Boolean);
+  return allowed.includes(hash) ? hash : '';
 }
 
-async function generate(request, env, origin) {
-  // 1) rate limit per IP
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const rlKey = `rl:${ip}:${Math.floor(Date.now() / 3600000)}`;
-  const used = Number(await env.BUDGET.get(rlKey)) || 0;
-  if (used >= RATE_PER_HOUR) return fail(429, 'rate', 'Hola, hola! 🐌 Dużo dziś generujesz – odpocznij chwilkę i spróbuj za godzinkę.', origin);
-
-  // 2) input
-  let body;
-  try { body = await request.json(); } catch { return fail(400, 'bad_json', 'Coś się pomieszało w wiadomości. Spróbuj jeszcze raz.', origin); }
-  const kind = body?.kind;
-  if (!KINDS.includes(kind)) return fail(400, 'bad_kind', 'Nie znam takiego rodzaju materiału.', origin);
-  const sources = Array.isArray(body.sources) ? body.sources.slice(0, 12) : [];
-  const clean = sources.map(s => ({ title: String(s?.title || '').slice(0, 300), source: String(s?.source || '').slice(0, 300), text: String(s?.text || '') }))
-    .filter(s => s.text.trim() || s.title.trim());
-  if (!clean.length) return fail(400, 'no_sources', 'Nie dostałam żadnej notatki do przerobienia.', origin);
-  const total = clean.reduce((n, s) => n + s.text.length + s.title.length, 0);
-  if (total > MAX_INPUT_CHARS) return fail(413, 'too_long', `To za dużo tekstu naraz (${total} znaków, limit ${MAX_INPUT_CHARS}). Zaznacz mniej karteczek.`, origin);
-
-  // 3) monthly budget (pre-check with worst-case estimate)
-  const model = env.MODEL || 'gpt-4.1-mini';
-  const cap = budgetUsd(env) * 1e6, spent = await getSpent(env);
-  const worst = costMicro(model, { prompt_tokens: Math.ceil(total / 2.5) + 900, completion_tokens: MAX_OUTPUT_TOKENS });
-  if (spent + worst > cap) return fail(402, 'budget', 'Ups, w tym miesiącu skończył się budżet na generowanie 💸 Twoje notatki i wyszukiwarka działają dalej, a generowanie wróci 1. dnia nowego miesiąca.', origin);
-
-  await env.BUDGET.put(rlKey, String(used + 1), { expirationTtl: 3700 });
-
-  const userMsg = (body.title ? `Temat od Magdy: ${String(body.title).slice(0, 200)}\n\n` : '') +
-    clean.map((s, i) => `### Materiał ${i + 1}: ${s.title}${s.source ? ` (źródło: ${s.source})` : ''}\n${s.text}`).join('\n\n');
-
-  // 4) OpenAI
-  let r;
+async function parseInput(request) {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const decoder = new TextDecoder();
+  let length = 0, text = '';
   try {
-    r = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.OPENAI_API_KEY}` },
-      body: JSON.stringify({
-        model, temperature: 0.4, max_tokens: MAX_OUTPUT_TOKENS,
-        messages: [{ role: 'system', content: systemPrompt(kind, clean.length) }, { role: 'user', content: userMsg }],
-        response_format: { type: 'json_schema', json_schema: { name: kind, strict: true, schema: SCHEMAS[kind] } },
-      }),
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      length += part.value.byteLength;
+      if (length > 180000) { await reader.cancel(); return null; }
+      text += decoder.decode(part.value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } catch { return null; }
+  finally { reader.releaseLock(); }
+}
+function sourceInput(body) {
+  return body.sources.map(row => ({
+    title: typeof row?.title === 'string' ? row.title.trim().slice(0, 300) : '',
+    text: typeof row?.text === 'string' ? row.text.trim() : '',
+  }));
+}
+
+const monthKey = () => 'spend:' + new Date().toISOString().slice(0, 7);
+const estimate = chars => Math.ceil((chars + 1800) * 0.4 + MAX_OUTPUT * 1.6);
+const usedCost = usage => Math.ceil((usage.prompt_tokens || 0) * 0.4 + (usage.completion_tokens || 0) * 1.6);
+
+export class UsageLedger {
+  constructor(state, env) {
+    this.storage = state.storage;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    const { action, bucket, month, cost, billed } = await request.json();
+    if (action === 'finish') {
+      if (billed < cost) await this.storage.transaction(async txn => {
+        const used = await txn.get(month);
+        if (typeof used === 'number') await txn.put(month, Math.max(0, used - (cost - billed)));
+      });
+      return Response.json({ ok: true });
+    }
+    const now = new Date();
+    const hour = now.toISOString().slice(0, 13);
+    const day = now.toISOString().slice(0, 10);
+    const rate = 'hour:' + hour + ':' + bucket;
+    const freeCount = 'free:' + day;
+    const cap = Math.round(Number(this.env.MONTHLY_BUDGET_USD ?? '1') * 1e6);
+    const initial = month ? Number(await this.env.BUDGET?.get(month)) || 0 : 0;
+    const outcome = await this.storage.transaction(async txn => {
+      const hits = (await txn.get(rate)) || 0;
+      if (hits >= (month ? 20 : 6)) return 'rate';
+      if (month) {
+        const spent = (await txn.get(month)) ?? initial;
+        if (!(spent + cost <= cap)) return 'budget';
+        await txn.put(month, spent + cost);
+      } else {
+        const count = (await txn.get(freeCount)) || 0;
+        if (count >= 400) return 'rate';
+        await txn.put(freeCount, count + 1);
+      }
+      await txn.put(rate, hits + 1);
+      return 'ok';
     });
+    if (outcome === 'ok' && await this.storage.getAlarm() === null) {
+      await this.storage.setAlarm(Date.now() + 86400000);
+    }
+    return Response.json({ outcome });
+  }
+
+  async alarm() {
+    const hourCutoff = new Date(Date.now() - 172800000).toISOString().slice(0, 13);
+    const dayCutoff = hourCutoff.slice(0, 10);
+    const monthCutoff = new Date(Date.now() - 6912000000).toISOString().slice(0, 7);
+    for (const [prefix, cutoff, length] of [['hour:', hourCutoff, 13], ['free:', dayCutoff, 10], ['spend:', monthCutoff, 7]]) {
+      const rows = await this.storage.list({ prefix });
+      const stale = [...rows.keys()].filter(key => key.slice(prefix.length, prefix.length + length) < cutoff);
+      for (let i = 0; i < stale.length; i += 100) await this.storage.delete(stale.slice(i, i + 100));
+    }
+    await this.storage.setAlarm(Date.now() + 86400000);
+  }
+}
+
+async function ledger(env, data) {
+  const instance = env.USAGE_LEDGER.get(env.USAGE_LEDGER.idFromName('generation'));
+  const r = await instance.fetch('https://ledger.internal/usage', { method: 'POST', body: JSON.stringify(data) });
+  return r.json();
+}
+
+async function generate(request, env, origin, ctx) {
+  const invite = await invitationHash(request, env);
+  if (invite === '') return fail(403, 'invite_invalid', 'To zaproszenie wygasło. Możesz użyć darmowego modelu.', origin);
+  const paid = Boolean(invite);
+  const key = paid ? env.OPENAI_API_KEY : env.GROQ_API_KEY;
+  if (!key) return paid
+    ? fail(503, 'paid_unavailable', 'Płatny model jest teraz niedostępny.', origin)
+    : fail(503, 'unavailable', 'Darmowe generowanie jest teraz niedostępne. Wyszukiwarka i materiały działają dalej.', origin);
+
+  const body = await parseInput(request);
+  if (!KINDS.includes(body?.kind)) return fail(400, 'bad_kind', 'Wybierz rodzaj materiału.', origin);
+  if (!Array.isArray(body.sources) || !body.sources.length || body.sources.length > MAX_SOURCES) {
+    return fail(400, 'bad_sources', 'Wybierz od 1 do 12 notatek.', origin);
+  }
+  const sources = sourceInput(body);
+  if (sources.some(row => !row.title || !row.text)) return fail(400, 'bad_sources', 'Każda wybrana notatka musi mieć tytuł i treść.', origin);
+  const size = sources.reduce((sum, row) => sum + row.title.length + row.text.length, 0);
+  if (size > MAX_INPUT_CHARS) return fail(413, 'too_long', 'Zaznacz mniej notatek. Tego tekstu jest za dużo na jeden materiał.', origin);
+
+  const month = paid ? monthKey() : null;
+  const cost = paid ? estimate(size) : 0;
+  let bucket = invite;
+  if (!paid) {
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    const data = new TextEncoder().encode(new Date().toISOString().slice(0, 13) + ':' + ip);
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    bucket = [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, '0')).join('');
+  }
+  const { outcome } = await ledger(env, { action: 'reserve', bucket, month, cost });
+  if (outcome === 'budget') return fail(402, 'budget', 'Miesięczny limit płatnego generowania został wykorzystany.', origin);
+  if (outcome !== 'ok') return fail(429, 'rate', paid ? 'Limit prób został wykorzystany. Spróbuj za jakiś czas.' : 'Darmowy limit jest chwilowo wykorzystany. Spróbuj później.', origin);
+
+  const model = paid ? PAID_MODEL : FREE_MODEL;
+  const prompt = sources.map((row, i) => `Materiał ${i + 1}: ${row.title}\n${row.text}`).join('\n\n');
+  const upstream = paid ? 'https://api.openai.com/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+  let provider, payload;
+  try {
+    provider = await fetch(upstream, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        max_completion_tokens: MAX_OUTPUT,
+        ...(paid ? { temperature: 0.4 } : { reasoning_effort: 'low' }),
+        messages: [{ role: 'system', content: systemPrompt(body.kind, sources.length) }, { role: 'user', content: prompt }],
+        response_format: { type: 'json_schema', json_schema: { name: body.kind, strict: true, schema: SCHEMAS[body.kind] } },
+      }),
+      signal: AbortSignal.timeout(70000),
+    });
+    payload = await provider.json();
   } catch {
-    return fail(502, 'upstream', 'Nie mogę się teraz dodzwonić do AI. Spróbuj za chwilkę.', origin);
+    return fail(502, 'upstream', 'Nie udało się połączyć z modelem. Spróbuj ponownie.', origin);
   }
-  const data = await r.json().catch(() => ({}));
-  if (data?.usage) await env.BUDGET.put(monthKey(), String(spent + costMicro(model, data.usage)), { expirationTtl: 60 * 60 * 24 * 70 });
-  if (!r.ok) {
-    const c = data?.error?.code || data?.error?.type || '';
-    console.log('openai error', r.status, c);
-    if (c === 'insufficient_quota') return fail(402, 'quota', 'Na koncie OpenAI skończyły się środki 💸 Doładuj je, a generowanie od razu wróci.', origin);
-    if (r.status === 401) return fail(502, 'key', 'Klucz do AI nie działa (może został zablokowany). Trzeba wstawić nowy.', origin);
-    if (r.status === 429) return fail(503, 'busy', 'AI ma teraz kolejkę. Spróbuj za minutkę.', origin);
-    return fail(502, 'upstream', 'AI coś nie wyszło. Spróbuj jeszcze raz.', origin);
+  if (paid) {
+    const billed = payload.usage ? usedCost(payload.usage) : provider.ok ? cost : 0;
+    ctx.waitUntil(ledger(env, { action: 'finish', month, cost, billed }));
   }
-  const choice = data.choices?.[0];
-  let out;
-  try { out = JSON.parse(choice?.message?.content || ''); } catch { return fail(502, 'bad_output', choice?.finish_reason === 'length' ? 'Materiał wyszedł za długi i się uciął. Spróbuj z mniejszą liczbą karteczek.' : 'AI oddało coś dziwnego. Spróbuj jeszcze raz.', origin); }
-  if (kind === 'test') for (const q of out.questions || []) q.correct = Math.max(0, Math.min((q.options?.length || 1) - 1, q.correct | 0));
-  const after = spent + costMicro(model, data.usage || {});
-  return json({ ok: true, kind, model, data: out, usage: { in: data.usage?.prompt_tokens, out: data.usage?.completion_tokens, cost_usd: +(costMicro(model, data.usage || {}) / 1e6).toFixed(5) },
-    remaining_usd: +(Math.max(0, cap - after) / 1e6).toFixed(4) }, 200, origin);
+  if (!provider.ok) {
+    const errors = [payload.error?.code, payload.error?.type];
+    if (paid && errors.some(code => OPENAI_QUOTA.has(code))) return fail(402, 'quota', 'Na koncie płatnego modelu skończyły się środki lub limit.', origin);
+    if (provider.status === 429) return fail(429, 'rate', paid ? 'Model jest zajęty. Spróbuj za chwilę.' : 'Darmowy limit jest chwilowo wykorzystany. Spróbuj później.', origin);
+    if (paid && [401, 403].includes(provider.status)) return fail(503, 'paid_unavailable', 'Płatny model jest teraz niedostępny.', origin);
+    return fail(502, 'upstream', 'Model nie ukończył materiału. Spróbuj ponownie.', origin);
+  }
+  const choice = payload.choices?.[0];
+  try {
+    const data = JSON.parse(choice?.message?.content);
+    if (choice.finish_reason !== 'stop' || typeof data?.title !== 'string') throw new Error('incomplete');
+    return response({ ok: true, kind: body.kind, model, data }, 200, origin);
+  } catch {
+    return fail(502, 'bad_output', 'Materiał wyszedł niekompletny. Spróbuj ponownie albo zaznacz mniej notatek.', origin);
+  }
 }
 
 export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const origin = request.headers.get('Origin') || '';
-    EXTRA = String(env.EXTRA_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
-    const allowed = isAllowed(origin);
-    if (request.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: corsHeaders(origin) });
-    if (url.pathname === '/status' && request.method === 'GET') return status(env, origin);
-    if (url.pathname === '/generate' && request.method === 'POST') {
-      if (!allowed) return fail(403, 'origin', 'Ta furtka jest tylko dla aplikacji Baza wiedzy AI.', origin);
-      if (!env.OPENAI_API_KEY) return fail(500, 'no_key', 'Brakuje klucza do AI.', origin);
-      try { return await generate(request, env, origin); }
-      catch (e) { console.log('err', e?.message); return fail(500, 'internal', 'Coś się zacięło po mojej stronie. Spróbuj jeszcze raz.', origin); }
+  async fetch(request, env, ctx) {
+    const origin = request.headers.get('Origin');
+    const allowed = [PRODUCTION_ORIGIN, ...(env.EXTRA_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)];
+    if (!origin || !allowed.includes(origin)) return fail(403, 'origin', 'Otwórz Bazę wiedzy AI, aby utworzyć materiał.');
+    if (request.method === 'OPTIONS') return response(null, 204, origin);
+    if (new URL(request.url).pathname !== '/v2/generate' || request.method !== 'POST') {
+      return fail(404, 'not_found', 'Odśwież aplikację, aby skorzystać z generowania.', origin);
     }
-    return json({ ok: true, name: 'baza-wiedzy-ai proxy', endpoints: ['GET /status', 'POST /generate'] }, url.pathname === '/' ? 200 : 404, origin);
+    try { return await generate(request, env, origin, ctx); }
+    catch { return fail(503, 'unavailable', 'Generowanie jest chwilowo niedostępne. Spróbuj później.', origin); }
   },
 };
