@@ -7,10 +7,11 @@ export async function loadData() {
   const [meta, docs, bin] = await Promise.all([
     fetch('data/meta.json').then(r => r.json()),
     fetch('data/docs.json').then(r => r.json()),
-    fetch('data/emb.bin').then(r => r.arrayBuffer()),
+    fetch('data/emb.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null),
   ]);
   state.meta = meta; state.docs = docs;
-  state.E = loadEmb(bin, meta.count, meta.dim);
+  state.E = bin?.byteLength === docs.length * (4 + meta.dim) && meta.count === docs.length
+    ? loadEmb(bin, meta.count, meta.dim) : null;
   state.idx = buildBM25(docs);
   return state;
 }

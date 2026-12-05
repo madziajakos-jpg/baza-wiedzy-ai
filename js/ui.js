@@ -95,7 +95,7 @@ export const TROPHY_SVG = `<svg class="trophy" viewBox="0 0 48 48" aria-hidden="
 export function longPress(container, selector, onLong) {
   let timer, startX, startY, target, fired = false;
   container.addEventListener('pointerdown', e => {
-    const t = e.target.closest(selector); if (!t || e.target.closest('a,button')) return;
+    const t = e.target.closest(selector); if (!t || e.button !== 0 || (e.target.closest('a,button') && e.target.closest('a,button') !== t)) return;
     target = t; fired = false; startX = e.clientX; startY = e.clientY;
     t.classList.add('pressing');
     timer = setTimeout(() => { fired = true; t.classList.remove('pressing'); navigator.vibrate?.(18); onLong(t); }, 480);
@@ -104,5 +104,13 @@ export function longPress(container, selector, onLong) {
   container.addEventListener('pointermove', e => { if (target && (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8)) cancel(); });
   container.addEventListener('pointerup', cancel); container.addEventListener('pointercancel', cancel);
   container.addEventListener('contextmenu', e => { if (e.target.closest(selector)) e.preventDefault(); });
-  container.addEventListener('click', e => { if (fired) { e.stopPropagation(); e.preventDefault(); fired = false; } }, true);
+  container.addEventListener('click', e => { if (fired && e.detail !== 0) { e.stopPropagation(); e.preventDefault(); fired = false; } }, true);
+}
+
+export function sourceURL(raw) {
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:' && !['drive.google.com', 'docs.google.com'].includes(url.hostname)) return url.href;
+  } catch {}
+  return '';
 }

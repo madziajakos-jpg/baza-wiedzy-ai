@@ -1,3 +1,5 @@
+import { sourceURL } from './ui.js';
+
 // Renderowanie materiałów (instrukcja, lekcja, prezentacja, fiszki, test).
 // Ten sam kod działa w aplikacji i w pobranym pliku HTML (wire() jest wklejane do pliku).
 
@@ -44,11 +46,14 @@ export function renderMaterial(m) {
       <div class="m-score" data-score hidden></div>
       <div class="m-progress"><span data-answered>Odpowiedziano: 0 / ${qs.length}</span><button class="m-btn" data-retry hidden>🔁 Jeszcze raz</button></div></div>`;
   }
-  const src = (m.sources || []).map(s => s.url ? `<a href="${e(s.url)}" target="_blank" rel="noopener">${e(s.title)}</a>` : e(s.title)).join(' · ');
+  const src = (m.sources || []).map(s => {
+    const url = sourceURL(s.url);
+    return url ? `<a href="${e(url)}" target="_blank" rel="noopener">${e(s.title)}</a>` : e(s.title);
+  }).join(' · ');
   return `<div class="m-root m-${e(m.kind)}" style="--k:${k.color}">
     <div class="m-head"><span class="m-pill">${k.ico} ${k.label}</span><h1>${e(d.title || m.title)}</h1></div>
     ${body}
-    ${src ? `<div class="m-src"><b>Zrobione z Twoich notatek:</b> ${src}</div>` : ''}
+    ${src ? `<div class="m-src"><b>Materiały wykorzystane w opracowaniu:</b> ${src}</div>` : ''}
   </div>`;
 }
 
