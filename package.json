@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node source/tools/build-web.mjs",
-    "mobile:sync": "npm run build && cap sync"
+    "mobile:sync": "npm run build && cap sync",
+    "apk": "node source/tools/build-apk.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

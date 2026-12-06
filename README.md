@@ -10,18 +10,21 @@ Polska aplikacja z pomocą dla osób korzystających z ChatGPT, Gemini i Groka. 
 
 `npm run build` kopiuje zasoby aplikacji do `dist/`. Ten sam katalog służy GitHub Pages i Capacitorowi. Przy pierwszej publikacji po przeniesieniu źródeł w ustawieniach GitHuba wybierz **Settings → Pages → Source → GitHub Actions**, a w **Actions → GitHub Pages** uruchom workflow dla `main`, jeśli nie wystartował sam. Adres aplikacji pozostaje ten sam.
 
-## Capacitor
+## APK z Visual Studio Code
 
-Wymagany jest Node.js 22 lub nowszy. Z katalogu głównego repozytorium:
+Otwórz folder projektu w Visual Studio Code. W terminalu wpisz:
 
 ```sh
-npm ci
-npm run build
-npx cap add android
-npx cap open android
+npm run apk
 ```
 
-Android otwiera się w Android Studio. Na macOS z Xcode analogicznie użyj `npx cap add ios` i `npx cap open ios`. Polecenie `cap add` uruchamia się raz dla danej platformy. Po zmianach źródeł uruchom `npm run mobile:sync`. Katalogi `android/`, `ios/` i `dist/` są generowane lokalnie. Identyfikator pakietu w konfiguracji to `pl.bazawiedzyai.app`.
+Ten sam build uruchomisz przez **Ctrl+Shift+B** (**⌘+Shift+B** na macOS), wybierając zadanie **Zbuduj APK**. Wymagany jest Node.js 22 lub nowszy oraz Android Studio ze skonfigurowanym Android SDK i JDK. Przy pierwszym uruchomieniu komenda doinstaluje zależności npm i utworzy projekt Androida. Jeśli `android/` już istnieje, komenda zsynchronizuje go z aktualną bazą i zasobami.
+
+Gotowy plik testowy jest w `android/app/build/outputs/apk/debug/app-debug.apk`. Przy aktualizowaniu aplikacji już zainstalowanej na telefonach zachowaj dotychczasowy identyfikator pakietu i ten sam klucz podpisujący. Jeśli poprzednią wersję zbudowano jako podpisane wydanie `release`, skorzystaj z dotychczasowej konfiguracji podpisywania w Android Studio.
+
+## Capacitor
+
+Na macOS z Xcode użyj `npm ci`, `npm run build`, `npx cap add ios` i `npx cap open ios`. Polecenie `cap add` uruchamia się raz dla danej platformy. Po zmianach źródeł polecenie `npm run mobile:sync` odświeża zasoby zainstalowanych platform. Katalogi `android/`, `ios/` i `dist/` są generowane lokalnie. Identyfikator pakietu w konfiguracji to `pl.bazawiedzyai.app`.
 
 Aplikacja natywna ładuje widoki i bazę z paczki, a generowanie korzysta z istniejącego Workera przez internet. Na telefonie zaproszenie można wkleić w **Pomoc → Zaproszenie do generowania**. Dane zapisane w przeglądarce można przenieść przez kopię JSON.
 
