@@ -1,9 +1,9 @@
 {
- "version": "202612061321",
+ "version": "202612061517",
  "model": "Xenova/multilingual-e5-small",
  "dim": 384,
- "count": 43,
- "chunks": 43,
+ "count": 54,
+ "chunks": 54,
  "links": 0,
  "includeSensitive": false,
  "queryPrefix": "query: "

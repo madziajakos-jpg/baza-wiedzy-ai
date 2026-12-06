@@ -211,6 +211,13 @@
     "summary": "Chatbot to program umożliwiający komunikację z użytkownikiem za pomocą rozmowy. Tradycyjne chatboty działają na podstawie ustalonych reguł i przygotowanych wcześniej odpowiedzi, natomiast nowsze mogą wykorzystywać duże modele językowe do generowania treści. Sam sposób komunikacji nie przesądza jednak o możliwościach systemu. Chatbot może ograniczać się do odpowiadania na pytania, ale może również korzystać z narzędzi i wykonywać działania w zewnętrznych aplikacjach."
   },
   {
+    "id": "notatka-2e4f15c05657f55ed8dd",
+    "k": "c",
+    "title": "Dane ilościowe",
+    "text": "Dane ilościowe to informacje wyrażone liczbowo, które można mierzyć, porównywać i analizować statystycznie. W przypadku modeli mogą to być między innymi czas generowania odpowiedzi, liczba błędów czy odsetek poprawnie wykonanych zadań. Pozwalają oceniać skuteczność modeli i porównywać wyniki według określonych kryteriów.",
+    "summary": "Dane ilościowe to informacje wyrażone liczbowo, które można mierzyć, porównywać i analizować statystycznie. W przypadku modeli mogą to być między innymi czas generowania odpowiedzi, liczba błędów czy odsetek poprawnie wykonanych zadań. Pozwalają oceniać skuteczność modeli i porównywać wyniki według określonych kryteriów."
+  },
+  {
     "id": "notatka-42e9a5a6b9a45ba0a2e5",
     "k": "c",
     "title": "Brak kontekstu",
@@ -253,6 +260,34 @@
     "summary": "Wielokrotne zadawanie tego samego pytania może prowadzić do uzyskania różnych odpowiedzi, nie tylko pod względem sformułowania, ale również treści i poprawności. Model może za pierwszym razem prawidłowo wykonać zadanie, a przy kolejnej próbie popełnić błąd, mimo że polecenie nie uległo zmianie. Jednorazowe uzyskanie poprawnego wyniku nie gwarantuje więc, że model będzie równie skuteczny przy każdym kolejnym wykonaniu tego samego zadania."
   },
   {
+    "id": "notatka-25333484300da13ce92f",
+    "k": "c",
+    "title": "Ocena dokładności odpowiedzi",
+    "text": "Dokładność określa, czy informacje zawarte w odpowiedzi są zgodne z faktami. Podczas oceny warto sprawdzić podane daty, liczby, nazwy, cytaty oraz przywołane źródła. Model może przedstawiać błędne lub wymyślone informacje w przekonujący sposób, dlatego pewność wypowiedzi nie jest dowodem jej poprawności. Szczególnie ważne informacje należy porównywać z wiarygodnymi, niezależnymi źródłami.",
+    "summary": "Dokładność określa, czy informacje zawarte w odpowiedzi są zgodne z faktami. Podczas oceny warto sprawdzić podane daty, liczby, nazwy, cytaty oraz przywołane źródła. Model może przedstawiać błędne lub wymyślone informacje w przekonujący sposób, dlatego pewność wypowiedzi nie jest dowodem jej poprawności. Szczególnie ważne informacje należy porównywać z wiarygodnymi, niezależnymi źródłami."
+  },
+  {
+    "id": "notatka-51b044a1b94bc5d95acd",
+    "k": "c",
+    "title": "Ocena bezstronności odpowiedzi",
+    "text": "Bezstronność określa, czy odpowiedź przedstawia zagadnienie bez nieuzasadnionego faworyzowania określonego stanowiska. Podczas oceny warto sprawdzić, czy model nie pomija istotnych argumentów, nie powiela stereotypów i nie dostosowuje wniosków wyłącznie do przekonań użytkownika. Bezstronność nie oznacza jednak traktowania wszystkich stanowisk jako równie wiarygodnych, niezależnie od dostępnych dowodów.",
+    "summary": "Bezstronność określa, czy odpowiedź przedstawia zagadnienie bez nieuzasadnionego faworyzowania określonego stanowiska. Podczas oceny warto sprawdzić, czy model nie pomija istotnych argumentów, nie powiela stereotypów i nie dostosowuje wniosków wyłącznie do przekonań użytkownika. Bezstronność nie oznacza jednak traktowania wszystkich stanowisk jako równie wiarygodnych, niezależnie od dostępnych dowodów."
+  },
+  {
+    "id": "notatka-e777af19a93d5046fe61",
+    "k": "c",
+    "title": "Ocena trafności odpowiedzi",
+    "text": "Trafność określa, w jakim stopniu odpowiedź realizuje zadanie użytkownika. Nawet poprawna merytorycznie odpowiedź może być nietrafna, jeżeli nie odpowiada na zadane pytanie, pomija wymagania lub zawiera informacje niezwiązane z celem. Podczas oceny należy porównać wynik z pierwotnym poleceniem, uwzględniając jego cel, zakres, ograniczenia i oczekiwany format.",
+    "summary": "Trafność określa, w jakim stopniu odpowiedź realizuje zadanie użytkownika. Nawet poprawna merytorycznie odpowiedź może być nietrafna, jeżeli nie odpowiada na zadane pytanie, pomija wymagania lub zawiera informacje niezwiązane z celem. Podczas oceny należy porównać wynik z pierwotnym poleceniem, uwzględniając jego cel, zakres, ograniczenia i oczekiwany format."
+  },
+  {
+    "id": "notatka-248be3d62be93ac3ca8d",
+    "k": "c",
+    "title": "Ocena spójności odpowiedzi",
+    "text": "Spójność określa, czy poszczególne części odpowiedzi tworzą logiczną i jednolitą całość. Podczas oceny należy sprawdzić, czy informacje nie są ze sobą sprzeczne, wnioski wynikają z przedstawionych argumentów, a stosowane pojęcia zachowują to samo znaczenie. W przypadku dłuższych materiałów warto również zwrócić uwagę na jednolitość stylu, tonu i poziomu szczegółowości.",
+    "summary": "Spójność określa, czy poszczególne części odpowiedzi tworzą logiczną i jednolitą całość. Podczas oceny należy sprawdzić, czy informacje nie są ze sobą sprzeczne, wnioski wynikają z przedstawionych argumentów, a stosowane pojęcia zachowują to samo znaczenie. W przypadku dłuższych materiałów warto również zwrócić uwagę na jednolitość stylu, tonu i poziomu szczegółowości."
+  },
+  {
     "id": "notatka-1ffdd71d2489fc71b1bd",
     "k": "c",
     "title": "Podstawowa budowa promptu",
@@ -265,6 +300,41 @@
     "title": "Rozbudowany prompt do złożonych zadań",
     "text": "W przypadku bardziej złożonych zadań warto określić cel, odbiorcę oraz sposób wykorzystania końcowego rezultatu. Polecenie można uzupełnić o ograniczenia, kolejność wykonywania pracy, kryteria podejmowania decyzji i oczekiwany format odpowiedzi. Przydatne mogą być również materiały referencyjne, przykłady oraz wskazanie perspektywy, z której model powinien analizować problem. Nie wszystkie elementy są konieczne w każdym poleceniu — ich dobór zależy od charakteru zadania.",
     "summary": "W przypadku bardziej złożonych zadań warto określić cel, odbiorcę oraz sposób wykorzystania końcowego rezultatu. Polecenie można uzupełnić o ograniczenia, kolejność wykonywania pracy, kryteria podejmowania decyzji i oczekiwany format odpowiedzi. Przydatne mogą być również materiały referencyjne, przykłady oraz wskazanie perspektywy, z której model powinien analizować problem. Nie wszystkie elementy są konieczne w każdym poleceniu — ich dobór zależy od charakteru zadania."
+  },
+  {
+    "id": "notatka-f4841b8a60256227e56f",
+    "k": "c",
+    "title": "Sztuczna inteligencja",
+    "text": "Sztuczna inteligencja to dziedzina informatyki zajmująca się tworzeniem systemów zdolnych do wykonywania zadań wymagających zazwyczaj ludzkiej inteligencji. Należą do nich między innymi rozpoznawanie obrazów, rozumienie języka, rozwiązywanie problemów i podejmowanie decyzji. Systemy te mogą wykorzystywać zarówno reguły opracowane przez człowieka, jak i wzorce poznane podczas uczenia maszynowego.",
+    "summary": "Sztuczna inteligencja to dziedzina informatyki zajmująca się tworzeniem systemów zdolnych do wykonywania zadań wymagających zazwyczaj ludzkiej inteligencji. Należą do nich między innymi rozpoznawanie obrazów, rozumienie języka, rozwiązywanie problemów i podejmowanie decyzji. Systemy te mogą wykorzystywać zarówno reguły opracowane przez człowieka, jak i wzorce poznane podczas uczenia maszynowego."
+  },
+  {
+    "id": "notatka-ae440064e985f49cf9f9",
+    "k": "c",
+    "title": "Uczenie maszynowe",
+    "text": "Uczenie maszynowe to metoda tworzenia modeli, które uczą się rozpoznawać wzorce i zależności na podstawie danych. Zamiast programować reguły dla każdej możliwej sytuacji, wykorzystuje się dane, na podstawie których model dostosowuje swoje działanie. Przykładem jest filtr antyspamowy, który podczas uczenia poznaje cechy niechcianych wiadomości, a następnie wykorzystuje je do klasyfikowania nowych wiadomości. Uczenie maszynowe jest jedną z metod stosowanych w tworzeniu sztucznej inteligencji.",
+    "summary": "Uczenie maszynowe to metoda tworzenia modeli, które uczą się rozpoznawać wzorce i zależności na podstawie danych. Zamiast programować reguły dla każdej możliwej sytuacji, wykorzystuje się dane, na podstawie których model dostosowuje swoje działanie. Przykładem jest filtr antyspamowy, który podczas uczenia poznaje cechy niechcianych wiadomości, a następnie wykorzystuje je do klasyfikowania nowych wiadomości. Uczenie maszynowe jest jedną z metod stosowanych w tworzeniu sztucznej inteligencji."
+  },
+  {
+    "id": "notatka-323abb2d89b9cb97916c",
+    "k": "c",
+    "title": "Człowiek w pętli",
+    "text": "Człowiek w pętli to podejście, w którym użytkownik aktywnie nadzoruje pracę sztucznej inteligencji. Model może analizować dane, porządkować informacje i przygotowywać wyniki, natomiast człowiek sprawdza ich poprawność, podejmuje ostateczne decyzje i odpowiada za wykorzystanie rezultatów.",
+    "summary": "Człowiek w pętli to podejście, w którym użytkownik aktywnie nadzoruje pracę sztucznej inteligencji. Model może analizować dane, porządkować informacje i przygotowywać wyniki, natomiast człowiek sprawdza ich poprawność, podejmuje ostateczne decyzje i odpowiada za wykorzystanie rezultatów."
+  },
+  {
+    "id": "notatka-c225447bc8b3a3e7a6ab",
+    "k": "c",
+    "title": "Czynniki wpływające na odpowiedzi modelu",
+    "text": "Na jakość i charakter odpowiedzi modelu wpływa kilka czynników:\nDane treningowe – ich jakość, zakres i różnorodność wpływają na wiedzę oraz rozpoznawanie zależności.\nArchitektura modelu – sposób jego budowy i przetwarzania informacji.\nDostrajanie – dodatkowe szkolenie ukierunkowujące zachowanie modelu.\nParametry generowania – ustawienia wpływające między innymi na przewidywalność i różnorodność odpowiedzi.\nPolecenie i kontekst – informacje, wymagania oraz materiały przekazane podczas wykonywania zadania.\nRóżnice między tymi czynnikami sprawiają, że poszczególne modele mogą inaczej odpowiadać na identyczne polecenia i wykazywać różną skuteczność w konkretnych zadaniach.",
+    "summary": "Na jakość i charakter odpowiedzi modelu wpływa kilka czynników:"
+  },
+  {
+    "id": "notatka-b5e21eaee7ece97370d0",
+    "k": "c",
+    "title": "Różnica między modelami",
+    "text": "Modele różnią się budową, danymi wykorzystanymi podczas szkolenia oraz sposobem dostrajania. Dlatego jeden model może lepiej radzić sobie z programowaniem, a drugi z redagowaniem tekstów czy analizą dokumentów.\nJeżeli model nie radzi sobie z zadaniem pomimo poprawnie sformułowanego polecenia i dostarczenia potrzebnych informacji, warto wypróbować inny model zamiast wielokrotnie poprawiać instrukcję. Najlepiej porównywać modele na podstawie tego samego zadania i tych samych materiałów.",
+    "summary": "Modele różnią się budową, danymi wykorzystanymi podczas szkolenia oraz sposobem dostrajania. Dlatego jeden model może lepiej radzić sobie z programowaniem, a drugi z redagowaniem tekstów czy analizą dokumentów."
   },
   {
     "id": "notatka-ff01de6172ebf08d0d9b",
@@ -301,5 +371,12 @@
     "title": "Centrum wiedzy",
     "text": "Centrum wiedzy to uporządkowany zbiór dokumentów, materiałów źródłowych, notatek i ustaleń dotyczących określonego tematu lub projektu. Może stanowić wspólne źródło informacji wykorzystywane przez użytkownika oraz współpracujące z nim modele. Gromadzenie wiedzy w jednym miejscu ułatwia zachowanie spójności informacji, ich aktualizowanie oraz ponowne wykorzystanie w kolejnych zadaniach.",
     "summary": "Centrum wiedzy to uporządkowany zbiór dokumentów, materiałów źródłowych, notatek i ustaleń dotyczących określonego tematu lub projektu. Może stanowić wspólne źródło informacji wykorzystywane przez użytkownika oraz współpracujące z nim modele. Gromadzenie wiedzy w jednym miejscu ułatwia zachowanie spójności informacji, ich aktualizowanie oraz ponowne wykorzystanie w kolejnych zadaniach."
+  },
+  {
+    "id": "notatka-85199b0be749b84e04ba",
+    "k": "c",
+    "title": "Cytowanie źródeł",
+    "text": "Cytowanie źródeł pozwala ustalić, skąd pochodzą informacje zawarte w odpowiedzi modelu. Odnośnik do źródła umożliwia samodzielne sprawdzenie zarówno poprawności informacji, jak i kontekstu, w jakim została pierwotnie przedstawiona. Sama obecność przypisu nie gwarantuje jednak wiarygodności odpowiedzi, ponieważ model może błędnie zinterpretować źródło lub wskazać materiał, który nie potwierdza przedstawionego twierdzenia.",
+    "summary": "Cytowanie źródeł pozwala ustalić, skąd pochodzą informacje zawarte w odpowiedzi modelu. Odnośnik do źródła umożliwia samodzielne sprawdzenie zarówno poprawności informacji, jak i kontekstu, w jakim została pierwotnie przedstawiona. Sama obecność przypisu nie gwarantuje jednak wiarygodności odpowiedzi, ponieważ model może błędnie zinterpretować źródło lub wskazać materiał, który nie potwierdza przedstawionego twierdzenia."
   }
 ]
