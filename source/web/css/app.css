@@ -252,6 +252,9 @@ body:has(.select-bar:not([hidden])) .app { padding-bottom: 10.2rem; }
 .help-card a { text-underline-offset: .2em; }
 .help-card .btn { margin-top: .55rem; }
 .backup { margin-top: 1.3rem; }
+.native-invite { display: grid; gap: .45rem; margin-top: .6rem; }
+.native-invite input { padding: .6rem; border: 1px solid #a6b8ad; border-radius: .5rem; min-width: 0; }
+.native-invite .btn { justify-self: start; }
 .overlay {
   position: fixed;
   inset: 0;

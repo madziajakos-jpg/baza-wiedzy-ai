@@ -100,6 +100,14 @@
           <p>Na iPhonie otwórz stronę w Safari, wybierz „Udostępnij”, a następnie „Do ekranu początkowego”. Na Androidzie otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
           <button type="button" class="btn" id="installApp" hidden>Zainstaluj</button>
         </details>
+        <details class="help-card" id="mobileInvitation" hidden>
+          <summary>Zaproszenie do generowania</summary>
+          <form id="mobileInvitationForm" class="native-invite">
+            <label for="mobileInvitationInput">Wklej link z zaproszeniem lub sam kod</label>
+            <input id="mobileInvitationInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <button type="submit" class="btn primary">Zapisz zaproszenie</button>
+          </form>
+        </details>
         <details class="backup help-card">
           <summary>Kopia zapasowa</summary>
           <p>Przenieś swoje notatki i materiały na inny telefon albo zachowaj kopię na później.</p>

@@ -2,12 +2,35 @@
 
 Polska aplikacja z pomocą dla osób korzystających z ChatGPT, Gemini i Groka. Wyszukiwanie po słowach i po znaczeniu działa w przeglądarce. Notatki i materiały użytkownika pozostają na urządzeniu, z możliwością wyeksportowania kopii JSON z zakładki Pomoc.
 
+## Układ projektu i build
+
+- `source/web/` zawiera całą aplikację przeglądarkową, zatwierdzone dane, grafiki i pliki modelu wyszukiwarki.
+- `source/worker/` zawiera generator uruchamiany przez Cloudflare. Konfiguracja wdrożenia jest w `worker/wrangler.toml`, zgodnie z katalogiem `worker` ustawionym w Cloudflare.
+- `source/tools/` zawiera skrypty do budowania aplikacji i bazy.
+
+`npm run build` kopiuje zasoby aplikacji do `dist/`. Ten sam katalog służy GitHub Pages i Capacitorowi. Przy pierwszej publikacji po przeniesieniu źródeł w ustawieniach GitHuba wybierz **Settings → Pages → Source → GitHub Actions**, a w **Actions → GitHub Pages** uruchom workflow dla `main`, jeśli nie wystartował sam. Adres aplikacji pozostaje ten sam.
+
+## Capacitor
+
+Wymagany jest Node.js 22 lub nowszy. Z katalogu głównego repozytorium:
+
+```sh
+npm ci
+npm run build
+npx cap add android
+npx cap open android
+```
+
+Android otwiera się w Android Studio. Na macOS z Xcode analogicznie użyj `npx cap add ios` i `npx cap open ios`. Polecenie `cap add` uruchamia się raz dla danej platformy. Po zmianach źródeł uruchom `npm run mobile:sync`. Katalogi `android/`, `ios/` i `dist/` są generowane lokalnie. Identyfikator pakietu w konfiguracji to `pl.bazawiedzyai.app`.
+
+Aplikacja natywna ładuje widoki i bazę z paczki, a generowanie korzysta z istniejącego Workera przez internet. Na telefonie zaproszenie można wkleić w **Pomoc → Zaproszenie do generowania**. Dane zapisane w przeglądarce można przenieść przez kopię JSON.
+
 ## Baza i aktualizacje
 
 Robocze Google Docsy pozostają w Dysku. Do bazy trafiają zatwierdzone wpisy. Nagłówek 2 rozpoczyna nową notatkę. Przygotuj plik JSON z pełnym zestawem aktualnych rekordów w kolejności dokumentów. Każdy rekord ma pola `title` i `text`, a opcjonalnie `prompt`, `src` oraz `url` z publicznym źródłem HTTPS. Identyfikator wylicza się z tytułu, więc kolejność i zmiany w treści nie tworzą nowego zapisanego wyniku.
 
 ```sh
-cd tools
+cd source/tools
 ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
 node build-data.mjs --records /sciezka/zatwierdzone-notatki.json
 ```

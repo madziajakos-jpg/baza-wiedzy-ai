@@ -8,11 +8,11 @@ import { createHash } from 'node:crypto';
 import { pipeline, env } from '@huggingface/transformers';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const APP = path.resolve(here, '..');
+const APP = path.resolve(here, '../web');
 const args = process.argv.slice(2);
 const INCLUDE_SENSITIVE = args.includes('--include-sensitive');
 const kbIdx = args.indexOf('--kb');
-const KB = kbIdx >= 0 ? path.resolve(args[kbIdx + 1]) : path.resolve(APP, '../kb');
+const KB = kbIdx >= 0 ? path.resolve(args[kbIdx + 1]) : path.resolve(APP, '../../kb');
 const recordsArg = args.indexOf('--records');
 if (recordsArg >= 0 && !args[recordsArg + 1]) throw new Error('Podaj plik rekordów po --records.');
 const recordsFile = recordsArg >= 0 ? path.resolve(args[recordsArg + 1]) : null;

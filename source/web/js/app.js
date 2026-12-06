@@ -4,7 +4,7 @@ import { initNotes } from './notes.js';
 import { initBackup } from './backup.js';
 import { initBadges } from './badges.js';
 import { generate, initMaterials, onMaterialsShown, saveResult } from './gen.js';
-import { readInvitation, isPreview } from './config.js';
+import { readInvitation, saveInvitation, isNative, isPreview } from './config.js';
 
 const views = ['szukaj', 'notatki', 'autorka', 'materialy', 'pomoc'];
 const formats = {
@@ -31,7 +31,7 @@ function route() {
   if (view === 'materialy') onMaterialsShown();
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { readInvitation(); route(); });
 
 const browse = ['Agent AI', 'ChatGPT', 'Grok', 'Prompt'];
 function renderResults() {
@@ -206,6 +206,17 @@ async function boot() {
   initMaterials(openReader);
   initBadges();
   initBackup();
+  if (isNative) {
+    $('#mobileInvitation').hidden = false;
+    $('#installApp').closest('details').hidden = true;
+    $('#mobileInvitationForm').onsubmit = event => {
+      event.preventDefault();
+      const input = $('#mobileInvitationInput');
+      if (!saveInvitation(input.value)) return toast('Nie udało się zapisać. Wklej cały link lub kod zaproszenia.');
+      input.value = '';
+      toast('Zaproszenie zapisane.');
+    };
+  }
   $('#copyCheckPrompt').onclick = () => copyText('Sprawdź swoją poprzednią odpowiedź. Powiedz, czego jesteś pewien, a co trzeba zweryfikować. Podaj oficjalne źródła, na których opierasz odpowiedź.');
   try {
     await loadData();
@@ -227,7 +238,7 @@ window.addEventListener('beforeinstallprompt', event => {
   button.onclick = () => { event.prompt(); button.hidden = true; };
 });
 boot();
-if ('serviceWorker' in navigator && !isPreview) {
+if ('serviceWorker' in navigator && !isPreview && !isNative) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {

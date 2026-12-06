@@ -2,7 +2,7 @@
 # Użycie: python3 tools/test_gen.py [URL] [API_URL|-] [rodzaje po przecinku]
 import sys, time, pathlib, json
 from playwright.sync_api import sync_playwright
-APP = pathlib.Path(__file__).resolve().parent.parent
+APP = pathlib.Path(__file__).resolve().parents[1] / "web"
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
 API = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '-' else None
 KINDS = (sys.argv[3] if len(sys.argv) > 3 else 'fiszki,test,lekcja,prezentacja,merge').split(',')

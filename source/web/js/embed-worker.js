@@ -9,34 +9,35 @@ const post = (m) => self.postMessage(m);
 
 // Własny cache: pliki modelu trzymamy w Cache API; duży plik .onnx składamy z części (<50 MB każda,
 // bo GitHub nie przyjmuje plików >100 MB).
+const openCache = () => globalThis.caches?.open(CACHE).catch(() => undefined);
+
 const modelCache = {
   async match(key) {
     if (typeof key !== 'string' || !key.startsWith(BASE)) return undefined;
     if (key.endsWith('model_quantized.onnx')) return assembleOnnx(key);
-    const c = await caches.open(CACHE);
-    return (await c.match(key)) || undefined;
+    const c = await openCache();
+    return await c?.match(key).catch(() => undefined);
   },
   async put(key, resp) {
     if (typeof key !== 'string' || key.endsWith('.onnx')) return;
-    const c = await caches.open(CACHE);
-    await c.put(key, resp);
+    const c = await openCache();
+    await c?.put(key, resp).catch(() => {});
   },
 };
 
 async function cachedFetch(c, url, onBytes) {
-  let r = await c.match(url);
+  let r = await c?.match(url).catch(() => undefined);
   if (r) { const b = await r.arrayBuffer(); onBytes?.(b.byteLength, true); return b; }
   r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url);
-  const reader = r.body.getReader(), chunks = []; let n = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; onBytes?.(value.length, false); }
-  const blob = new Blob(chunks); const buf = await blob.arrayBuffer();
-  await c.put(url, new Response(buf, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(buf.byteLength) } }));
+  const buf = await r.arrayBuffer();
+  onBytes?.(buf.byteLength, false);
+  await c?.put(url, new Response(buf, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(buf.byteLength) } })).catch(() => {});
   return buf;
 }
 
 async function assembleOnnx(url) {
-  const c = await caches.open(CACHE);
+  const c = await openCache();
   const dir = url.slice(0, url.lastIndexOf('/') + 1);
   const info = JSON.parse(new TextDecoder().decode(await cachedFetch(c, dir + 'parts.json')));
   let loaded = 0, fromCache = true;

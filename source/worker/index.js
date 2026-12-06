@@ -1,4 +1,4 @@
-const PRODUCTION_ORIGIN = 'https://madziajakos-jpg.github.io';
+const APP_ORIGINS = ['https://madziajakos-jpg.github.io', 'https://localhost', 'capacitor://localhost'];
 const MAX_SOURCES = 12;
 const MAX_INPUT_CHARS = 24000;
 const MAX_OUTPUT = 2800;
@@ -239,7 +239,7 @@ async function generate(request, env, origin, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin');
-    const allowed = [PRODUCTION_ORIGIN, ...(env.EXTRA_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)];
+    const allowed = [...APP_ORIGINS, ...(env.EXTRA_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)];
     if (!origin || !allowed.includes(origin)) return fail(403, 'origin', 'Otwórz Bazę wiedzy AI, aby utworzyć materiał.');
     if (request.method === 'OPTIONS') return response(null, 204, origin);
     if (new URL(request.url).pathname !== '/v2/generate' || request.method !== 'POST') {

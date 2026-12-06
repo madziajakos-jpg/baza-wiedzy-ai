@@ -60,7 +60,7 @@ export function initNotes() {
     if (!text) return;
     const notes = readNotes();
     const old = notes.find(note => note.id === editing);
-    const entry = old ? { ...old, text } : { id: crypto.randomUUID(), text, createdAt: Date.now() };
+    const entry = old ? { ...old, text } : { id: crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join(''), text, createdAt: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify([entry, ...notes.filter(note => note.id !== entry.id)])); }
     catch { toast('Nie udało się zapisać notatki.'); return; }
     finishEdit();

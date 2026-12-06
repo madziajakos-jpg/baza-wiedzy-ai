@@ -1,7 +1,7 @@
 # Renderuje icons/icon.svg do PNG (192, 512, maskable 512, apple 180) – wymaga playwright
 import asyncio, pathlib
 from playwright.async_api import async_playwright
-D = pathlib.Path(__file__).resolve().parent.parent / 'icons'
+D = pathlib.Path(__file__).resolve().parents[1] / 'web' / 'icons'
 svg = (D / 'icon.svg').read_text()
 async def main():
     async with async_playwright() as p:

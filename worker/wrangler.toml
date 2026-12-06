@@ -1,5 +1,5 @@
 name = "baza-wiedzy-ai"
-main = "src/index.js"
+main = "../source/worker/index.js"
 compatibility_date = "2024-11-01"
 workers_dev = true
 

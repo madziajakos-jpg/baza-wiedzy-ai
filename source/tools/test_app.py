@@ -3,7 +3,7 @@
 import json, time, pathlib, datetime
 from playwright.sync_api import sync_playwright
 
-APP = pathlib.Path(__file__).resolve().parent.parent
+APP = pathlib.Path(__file__).resolve().parents[1] / "web"
 URL = 'http://127.0.0.1:8765/'
 SCREENS = APP / 'screens'; SCREENS.mkdir(exist_ok=True)
 QUERIES = ['jak pisać dobre prompty', 'czym są agenci', 'halucynacje', 'streamlit', 'deep research',
