@@ -1,10 +1,10 @@
 {
-  "version": "20261205-1",
-  "model": "Xenova/multilingual-e5-small",
-  "dim": 384,
-  "count": 23,
-  "chunks": 23,
-  "links": 0,
-  "includeSensitive": false,
-  "queryPrefix": "query: "
+ "version": "202612061321",
+ "model": "Xenova/multilingual-e5-small",
+ "dim": 384,
+ "count": 43,
+ "chunks": 43,
+ "links": 0,
+ "includeSensitive": false,
+ "queryPrefix": "query: "
 }

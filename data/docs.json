@@ -106,6 +106,13 @@
     "summary": "Automatyzacja polega na wykonywaniu zadań przez system według ustalonych reguł, harmonogramu lub po spełnieniu określonych warunków, bez konieczności każdorazowego udziału człowieka. Przykładem jest automatyczne wysyłanie codziennego raportu o określonej godzinie. W przeciwieństwie do tradycyjnej automatyzacji agent AI może samodzielnie dobierać kolejne działania w zależności od sytuacji."
   },
   {
+    "id": "notatka-ff2982a15147b2d59626",
+    "k": "c",
+    "title": "Określanie celu agenta",
+    "text": "Cel agenta określa rezultat, do którego powinien dążyć podczas wykonywania zadania. W odróżnieniu od instrukcji opisującej konkretne czynności, cel wskazuje, co ma zostać osiągnięte, pozostawiając agentowi pewną swobodę wyboru sposobu działania. Precyzyjne określenie celu ułatwia również ocenę, czy zadanie zostało wykonane i czy dalsze działania są potrzebne.",
+    "summary": "Cel agenta określa rezultat, do którego powinien dążyć podczas wykonywania zadania. W odróżnieniu od instrukcji opisującej konkretne czynności, cel wskazuje, co ma zostać osiągnięte, pozostawiając agentowi pewną swobodę wyboru sposobu działania. Precyzyjne określenie celu ułatwia również ocenę, czy zadanie zostało wykonane i czy dalsze działania są potrzebne."
+  },
+  {
     "id": "notatka-0e89820860c342f2c7ec",
     "k": "c",
     "title": "Benchmark",
@@ -148,6 +155,118 @@
     "summary": "Błąd wieloetapowego rozumowania występuje, gdy AI popełnia błąd na jednym z etapów rozwiązywania zadania, przez co otrzymuje nieprawidłowy wynik końcowy. Przykładowo model może poprawnie rozpocząć obliczenia, ale pomylić się w trzecim kroku. Aby wykryć taki błąd, należy sprawdzać poprawność poszczególnych etapów rozumowania, a nie tylko końcową odpowiedź."
   },
   {
+    "id": "notatka-c810faa2ed4b523846a1",
+    "k": "c",
+    "title": "Błędy kompozycji",
+    "text": "Błąd kompozycji występuje, gdy model poprawnie wykonuje poszczególne części zadania, ale nie potrafi połączyć ich w logiczną całość. Przykładowo może prawidłowo obliczyć czas potrzebny na wykonanie kilku czynności, a następnie ułożyć z nich nielogiczny harmonogram. Poprawność poszczególnych elementów odpowiedzi nie gwarantuje więc poprawności całego rozwiązania.",
+    "summary": "Błąd kompozycji występuje, gdy model poprawnie wykonuje poszczególne części zadania, ale nie potrafi połączyć ich w logiczną całość. Przykładowo może prawidłowo obliczyć czas potrzebny na wykonanie kilku czynności, a następnie ułożyć z nich nielogiczny harmonogram. Poprawność poszczególnych elementów odpowiedzi nie gwarantuje więc poprawności całego rozwiązania."
+  },
+  {
+    "id": "notatka-5372f8f0a1f7410d48a6",
+    "k": "c",
+    "title": "Błędy dekompozycji",
+    "text": "Błąd dekompozycji występuje, gdy model rozumie cel zadania, ale nie potrafi prawidłowo podzielić go na mniejsze etapy. Objawia się między innymi pomijaniem ważnych czynności, dodawaniem niepotrzebnych kroków lub ustalaniem niewłaściwej kolejności działań. Przykładowo podczas planowania remontu model może zaplanować malowanie ścian przed przygotowaniem ich powierzchni.",
+    "summary": "Błąd dekompozycji występuje, gdy model rozumie cel zadania, ale nie potrafi prawidłowo podzielić go na mniejsze etapy. Objawia się między innymi pomijaniem ważnych czynności, dodawaniem niepotrzebnych kroków lub ustalaniem niewłaściwej kolejności działań. Przykładowo podczas planowania remontu model może zaplanować malowanie ścian przed przygotowaniem ich powierzchni."
+  },
+  {
+    "id": "notatka-715df18526b89d1722f1",
+    "k": "c",
+    "title": "Błędy tokenizacji",
+    "text": "Modele językowe przetwarzają tekst w postaci tokenów, czyli całych słów, fragmentów słów lub znaków. Ponieważ granice tokenów nie zawsze odpowiadają pojedynczym literom, model może popełniać błędy podczas literowania wyrazów, liczenia znaków lub rozpoznawania nietypowych słów. Przykładem jest podanie nieprawidłowej liczby liter „a” w słowie „ananas”, mimo poprawnego zapisu samego wyrazu. Jeżeli model ma dostęp do narzędzia wykonującego kod, można ograniczyć ryzyko takich błędów, zlecając mu policzenie znaków za pomocą programu.",
+    "summary": "Modele językowe przetwarzają tekst w postaci tokenów, czyli całych słów, fragmentów słów lub znaków. Ponieważ granice tokenów nie zawsze odpowiadają pojedynczym literom, model może popełniać błędy podczas literowania wyrazów, liczenia znaków lub rozpoznawania nietypowych słów. Przykładem jest podanie nieprawidłowej liczby liter „a” w słowie „ananas”, mimo poprawnego zapisu samego wyrazu. Jeżeli model ma dostęp do narzędzia wykonującego kod, można ograniczyć ryzyko takich błędów, zlecając mu policzenie znaków za pomocą programu."
+  },
+  {
+    "id": "notatka-26c0613c588275d34408",
+    "k": "c",
+    "title": "Błędy wynikające z danych",
+    "text": "Model może udzielić błędnej odpowiedzi nawet wtedy, gdy poprawnie rozumuje, ponieważ korzysta z nieprawidłowych, niepełnych lub nieaktualnych informacji. Przykładowo może podać nieobowiązujące już przepisy albo wyciągnąć błędne wnioski na podstawie niekompletnego dokumentu. W takim przypadku samo ponowne zadanie pytania nie usuwa przyczyny błędu. Konieczne jest sprawdzenie i uzupełnienie danych, na których opiera się odpowiedź.",
+    "summary": "Model może udzielić błędnej odpowiedzi nawet wtedy, gdy poprawnie rozumuje, ponieważ korzysta z nieprawidłowych, niepełnych lub nieaktualnych informacji. Przykładowo może podać nieobowiązujące już przepisy albo wyciągnąć błędne wnioski na podstawie niekompletnego dokumentu. W takim przypadku samo ponowne zadanie pytania nie usuwa przyczyny błędu. Konieczne jest sprawdzenie i uzupełnienie danych, na których opiera się odpowiedź."
+  },
+  {
+    "id": "notatka-a7ce06b5f749585902bd",
+    "k": "c",
+    "title": "Błędy wynikające z manipulacji użytkownika",
+    "text": "Niektóre błędy w działaniu modelu są skutkiem celowej manipulacji, a nie jego naturalnych ograniczeń. Osoba podejmująca takie działanie może próbować zmienić zadanie modelu, doprowadzić do obejścia zabezpieczeń lub ujawnienia poufnych informacji. Polecenia służące manipulacji mogą być ukryte również w dokumentach lub na stronach internetowych przetwarzanych przez model. W rezultacie model może wykonać czynność niezgodną z rzeczywistymi zamiarami użytkownika.",
+    "summary": "Niektóre błędy w działaniu modelu są skutkiem celowej manipulacji, a nie jego naturalnych ograniczeń. Osoba podejmująca takie działanie może próbować zmienić zadanie modelu, doprowadzić do obejścia zabezpieczeń lub ujawnienia poufnych informacji. Polecenia służące manipulacji mogą być ukryte również w dokumentach lub na stronach internetowych przetwarzanych przez model. W rezultacie model może wykonać czynność niezgodną z rzeczywistymi zamiarami użytkownika."
+  },
+  {
+    "id": "notatka-6ea5cff13a4a2d4d165a",
+    "k": "c",
+    "title": "Brak zdrowego rozsądku",
+    "text": "Model może poprawnie interpretować informacje zawarte w poleceniu, a jednocześnie nie uwzględniać podstawowych praw fizyki, zależności przyczynowo-skutkowych czy realiów codziennego życia. Przykładem jest założenie, że skoro pięć koszul schnie pięć godzin, to trzydzieści koszul będzie schło trzydzieści godzin, mimo że przy odpowiednich warunkach mogą schnąć równocześnie. Brak zdroworozsądkowego rozumowania może prowadzić do tworzenia pozornie logicznych odpowiedzi, które w praktyce okazują się błędne lub niemożliwe do zrealizowania.",
+    "summary": "Model może poprawnie interpretować informacje zawarte w poleceniu, a jednocześnie nie uwzględniać podstawowych praw fizyki, zależności przyczynowo-skutkowych czy realiów codziennego życia. Przykładem jest założenie, że skoro pięć koszul schnie pięć godzin, to trzydzieści koszul będzie schło trzydzieści godzin, mimo że przy odpowiednich warunkach mogą schnąć równocześnie. Brak zdroworozsądkowego rozumowania może prowadzić do tworzenia pozornie logicznych odpowiedzi, które w praktyce okazują się błędne lub niemożliwe do zrealizowania."
+  },
+  {
+    "id": "notatka-e2eabebfbe7d7af0a1ab",
+    "k": "c",
+    "title": "Brief kreatywny",
+    "text": "Brief kreatywny to dokument określający założenia projektu, na przykład kampanii reklamowej, grafiki lub materiału wideo. Zawiera informacje o celu, grupie odbiorców, głównym przekazie, oczekiwanym stylu oraz wymaganiach i ograniczeniach. Przekazanie briefu modelowi przed rozpoczęciem pracy pozwala ograniczyć rozbieżności między wygenerowanym materiałem a oczekiwaniami użytkownika. Może również służyć jako punkt odniesienia podczas wprowadzania poprawek i oceny końcowego rezultatu.",
+    "summary": "Brief kreatywny to dokument określający założenia projektu, na przykład kampanii reklamowej, grafiki lub materiału wideo. Zawiera informacje o celu, grupie odbiorców, głównym przekazie, oczekiwanym stylu oraz wymaganiach i ograniczeniach. Przekazanie briefu modelowi przed rozpoczęciem pracy pozwala ograniczyć rozbieżności między wygenerowanym materiałem a oczekiwaniami użytkownika. Może również służyć jako punkt odniesienia podczas wprowadzania poprawek i oceny końcowego rezultatu."
+  },
+  {
+    "id": "notatka-386ebc0efd04339aa982",
+    "k": "c",
+    "title": "Chatbot",
+    "text": "Chatbot to program umożliwiający komunikację z użytkownikiem za pomocą rozmowy. Tradycyjne chatboty działają na podstawie ustalonych reguł i przygotowanych wcześniej odpowiedzi, natomiast nowsze mogą wykorzystywać duże modele językowe do generowania treści. Sam sposób komunikacji nie przesądza jednak o możliwościach systemu. Chatbot może ograniczać się do odpowiadania na pytania, ale może również korzystać z narzędzi i wykonywać działania w zewnętrznych aplikacjach.",
+    "summary": "Chatbot to program umożliwiający komunikację z użytkownikiem za pomocą rozmowy. Tradycyjne chatboty działają na podstawie ustalonych reguł i przygotowanych wcześniej odpowiedzi, natomiast nowsze mogą wykorzystywać duże modele językowe do generowania treści. Sam sposób komunikacji nie przesądza jednak o możliwościach systemu. Chatbot może ograniczać się do odpowiadania na pytania, ale może również korzystać z narzędzi i wykonywać działania w zewnętrznych aplikacjach."
+  },
+  {
+    "id": "notatka-42e9a5a6b9a45ba0a2e5",
+    "k": "c",
+    "title": "Brak kontekstu",
+    "text": "Zbyt ogólna odpowiedź może wynikać z braku informacji potrzebnych modelowi do wykonania zadania. Przykładowo polecenie przygotowania planu wycieczki bez podania miejsca, terminu, budżetu i zainteresowań podróżujących może skutkować propozycją niedopasowaną do ich potrzeb. Zamiast wielokrotnie prosić o lepszą odpowiedź, warto uzupełnić polecenie o brakujące informacje. Kontekst powinien zawierać szczegóły, które rzeczywiście wpływają na oczekiwany rezultat.",
+    "summary": "Zbyt ogólna odpowiedź może wynikać z braku informacji potrzebnych modelowi do wykonania zadania. Przykładowo polecenie przygotowania planu wycieczki bez podania miejsca, terminu, budżetu i zainteresowań podróżujących może skutkować propozycją niedopasowaną do ich potrzeb. Zamiast wielokrotnie prosić o lepszą odpowiedź, warto uzupełnić polecenie o brakujące informacje. Kontekst powinien zawierać szczegóły, które rzeczywiście wpływają na oczekiwany rezultat."
+  },
+  {
+    "id": "notatka-c8ca0d079ea1eec5498d",
+    "k": "c",
+    "title": "Dobór informacji do kontekstu",
+    "text": "Przy określaniu kontekstu warto zastanowić się, jakich informacji potrzebowałby człowiek wykonujący to samo zadanie po raz pierwszy. Jeżeli bez znajomości określonych okoliczności, wcześniejszych ustaleń lub preferencji użytkownika nie mógłby prawidłowo wykonać pracy, prawdopodobnie model również ich potrzebuje. Wartość kontekstu zależy przede wszystkim od trafności zawartych w nim informacji, a nie od ich ilości.",
+    "summary": "Przy określaniu kontekstu warto zastanowić się, jakich informacji potrzebowałby człowiek wykonujący to samo zadanie po raz pierwszy. Jeżeli bez znajomości określonych okoliczności, wcześniejszych ustaleń lub preferencji użytkownika nie mógłby prawidłowo wykonać pracy, prawdopodobnie model również ich potrzebuje. Wartość kontekstu zależy przede wszystkim od trafności zawartych w nim informacji, a nie od ich ilości."
+  },
+  {
+    "id": "notatka-a7fa4cc6aae22f989820",
+    "k": "c",
+    "title": "Burza mózgów z wykorzystaniem modelu",
+    "text": "Burza mózgów to metoda polegająca na generowaniu wielu pomysłów przed przystąpieniem do ich oceny i selekcji. Model może proponować alternatywne rozwiązania, rozwijać pomysły użytkownika oraz wskazywać możliwości, których wcześniej nie uwzględniono. Aby otrzymać trafniejsze propozycje, warto określić temat, cel i ograniczenia. Oddzielenie etapu generowania pomysłów od ich oceny pozwala ograniczyć przedwczesne odrzucanie potencjalnie wartościowych rozwiązań.",
+    "summary": "Burza mózgów to metoda polegająca na generowaniu wielu pomysłów przed przystąpieniem do ich oceny i selekcji. Model może proponować alternatywne rozwiązania, rozwijać pomysły użytkownika oraz wskazywać możliwości, których wcześniej nie uwzględniono. Aby otrzymać trafniejsze propozycje, warto określić temat, cel i ograniczenia. Oddzielenie etapu generowania pomysłów od ich oceny pozwala ograniczyć przedwczesne odrzucanie potencjalnie wartościowych rozwiązań."
+  },
+  {
+    "id": "notatka-35eec6b5952764aa271b",
+    "k": "c",
+    "title": "Canvas w Gemini",
+    "text": "Canvas to przestrzeń robocza umożliwiająca tworzenie i edytowanie dokumentów, kodu, aplikacji oraz gier we współpracy z Gemini. Użytkownik może samodzielnie modyfikować treść lub zlecać modelowi wprowadzanie poprawek. Zaznaczenie fragmentu tekstu i opisanie oczekiwanej zmiany w polu „Zapytaj Gemini” pozwala dopracować wybrany element bez konieczności ponownego generowania całego dokumentu. Funkcja jest szczególnie przydatna podczas pracy nad materiałami wymagającymi wielokrotnej redakcji.",
+    "summary": "Canvas to przestrzeń robocza umożliwiająca tworzenie i edytowanie dokumentów, kodu, aplikacji oraz gier we współpracy z Gemini. Użytkownik może samodzielnie modyfikować treść lub zlecać modelowi wprowadzanie poprawek. Zaznaczenie fragmentu tekstu i opisanie oczekiwanej zmiany w polu „Zapytaj Gemini” pozwala dopracować wybrany element bez konieczności ponownego generowania całego dokumentu. Funkcja jest szczególnie przydatna podczas pracy nad materiałami wymagającymi wielokrotnej redakcji."
+  },
+  {
+    "id": "notatka-57de4cf40144bdf7d000",
+    "k": "c",
+    "title": "Codex",
+    "text": "Codex to narzędzie OpenAI przeznaczone przede wszystkim do pracy z kodem programistycznym. Umożliwia tworzenie aplikacji, analizowanie istniejącego kodu, wykrywanie błędów, wprowadzanie poprawek oraz przeprowadzanie testów. Użytkownik może opisać oczekiwane działanie aplikacji w języku naturalnym, bez konieczności samodzielnego pisania kodu. Dzięki temu Codex może wspierać zarówno doświadczonych programistów, jak i osoby bez znajomości programowania.",
+    "summary": "Codex to narzędzie OpenAI przeznaczone przede wszystkim do pracy z kodem programistycznym. Umożliwia tworzenie aplikacji, analizowanie istniejącego kodu, wykrywanie błędów, wprowadzanie poprawek oraz przeprowadzanie testów. Użytkownik może opisać oczekiwane działanie aplikacji w języku naturalnym, bez konieczności samodzielnego pisania kodu. Dzięki temu Codex może wspierać zarówno doświadczonych programistów, jak i osoby bez znajomości programowania."
+  },
+  {
+    "id": "notatka-af4b7127815054bcf71d",
+    "k": "c",
+    "title": "Brak powtarzalności odpowiedzi",
+    "text": "Wielokrotne zadawanie tego samego pytania może prowadzić do uzyskania różnych odpowiedzi, nie tylko pod względem sformułowania, ale również treści i poprawności. Model może za pierwszym razem prawidłowo wykonać zadanie, a przy kolejnej próbie popełnić błąd, mimo że polecenie nie uległo zmianie. Jednorazowe uzyskanie poprawnego wyniku nie gwarantuje więc, że model będzie równie skuteczny przy każdym kolejnym wykonaniu tego samego zadania.",
+    "summary": "Wielokrotne zadawanie tego samego pytania może prowadzić do uzyskania różnych odpowiedzi, nie tylko pod względem sformułowania, ale również treści i poprawności. Model może za pierwszym razem prawidłowo wykonać zadanie, a przy kolejnej próbie popełnić błąd, mimo że polecenie nie uległo zmianie. Jednorazowe uzyskanie poprawnego wyniku nie gwarantuje więc, że model będzie równie skuteczny przy każdym kolejnym wykonaniu tego samego zadania."
+  },
+  {
+    "id": "notatka-1ffdd71d2489fc71b1bd",
+    "k": "c",
+    "title": "Podstawowa budowa promptu",
+    "text": "Skuteczny prompt, czyli polecenie przekazywane modelowi, można oprzeć na trzech elementach: zadaniu, kontekście i oczekiwanym rezultacie. Zadanie określa, co model ma wykonać, kontekst dostarcza informacji niezbędnych do pracy, a oczekiwany rezultat wskazuje, jak powinna wyglądać odpowiedź. Nie istnieje obowiązkowa kolejność tych elementów. Przy prostych zadaniach taki schemat często wystarczy do uzyskania wartościowego wyniku.",
+    "summary": "Skuteczny prompt, czyli polecenie przekazywane modelowi, można oprzeć na trzech elementach: zadaniu, kontekście i oczekiwanym rezultacie. Zadanie określa, co model ma wykonać, kontekst dostarcza informacji niezbędnych do pracy, a oczekiwany rezultat wskazuje, jak powinna wyglądać odpowiedź. Nie istnieje obowiązkowa kolejność tych elementów. Przy prostych zadaniach taki schemat często wystarczy do uzyskania wartościowego wyniku."
+  },
+  {
+    "id": "notatka-45407f3d08b01e464044",
+    "k": "c",
+    "title": "Rozbudowany prompt do złożonych zadań",
+    "text": "W przypadku bardziej złożonych zadań warto określić cel, odbiorcę oraz sposób wykorzystania końcowego rezultatu. Polecenie można uzupełnić o ograniczenia, kolejność wykonywania pracy, kryteria podejmowania decyzji i oczekiwany format odpowiedzi. Przydatne mogą być również materiały referencyjne, przykłady oraz wskazanie perspektywy, z której model powinien analizować problem. Nie wszystkie elementy są konieczne w każdym poleceniu — ich dobór zależy od charakteru zadania.",
+    "summary": "W przypadku bardziej złożonych zadań warto określić cel, odbiorcę oraz sposób wykorzystania końcowego rezultatu. Polecenie można uzupełnić o ograniczenia, kolejność wykonywania pracy, kryteria podejmowania decyzji i oczekiwany format odpowiedzi. Przydatne mogą być również materiały referencyjne, przykłady oraz wskazanie perspektywy, z której model powinien analizować problem. Nie wszystkie elementy są konieczne w każdym poleceniu — ich dobór zależy od charakteru zadania."
+  },
+  {
     "id": "notatka-ff01de6172ebf08d0d9b",
     "k": "c",
     "title": "Krytyczna ocena pomysłu",
@@ -161,5 +280,26 @@
     "title": "Analiza kosztów i korzyści",
     "text": "Przed podjęciem decyzji można poprosić model o porównanie kosztów i korzyści związanych z różnymi rozwiązaniami (ang. cost–benefit analysis). Wystarczy przedstawić rozważane możliwości i podać dostępne informacje na ich temat. W analizie warto uwzględnić nie tylko cenę zakupu, ale również późniejsze wydatki, czas i wysiłek. Korzyści nie muszą być związane z pieniędzmi – mogą obejmować oszczędność czasu, większą wygodę czy mniej pracy. Można poprosić model o przedstawienie wyników w tabeli, aby łatwiej porównać dostępne możliwości.",
     "summary": "Przed podjęciem decyzji można poprosić model o porównanie kosztów i korzyści związanych z różnymi rozwiązaniami (ang. cost–benefit analysis). Wystarczy przedstawić rozważane możliwości i podać dostępne informacje na ich temat. W analizie warto uwzględnić nie tylko cenę zakupu, ale również późniejsze wydatki, czas i wysiłek. Korzyści nie muszą być związane z pieniędzmi – mogą obejmować oszczędność czasu, większą wygodę czy mniej pracy. Można poprosić model o przedstawienie wyników w tabeli, aby łatwiej porównać dostępne możliwości."
+  },
+  {
+    "id": "notatka-3c469e9d6c5875d37a43",
+    "k": "c",
+    "title": "Token",
+    "text": "Token to jednostka tekstu, na którą model językowy dzieli otrzymywane i generowane treści. Tokenem może być całe słowo, fragment słowa, cyfra lub znak interpunkcyjny. Liczba tokenów ma znaczenie, ponieważ wpływa na ilość tekstu, którą model może przetworzyć w ramach okna kontekstu, a w przypadku wielu usług API również na koszt korzystania z modelu.",
+    "summary": "Token to jednostka tekstu, na którą model językowy dzieli otrzymywane i generowane treści. Tokenem może być całe słowo, fragment słowa, cyfra lub znak interpunkcyjny. Liczba tokenów ma znaczenie, ponieważ wpływa na ilość tekstu, którą model może przetworzyć w ramach okna kontekstu, a w przypadku wielu usług API również na koszt korzystania z modelu."
+  },
+  {
+    "id": "notatka-9d2d81abc1e6badb83bd",
+    "k": "c",
+    "title": "Centralny wątek wiedzy",
+    "text": "Podczas realizacji długotrwałego projektu prowadzonego w kilku oddzielnych czatach warto wyznaczyć jeden centralny wątek służący do gromadzenia i porządkowania najważniejszych ustaleń. Powinien on rozróżniać informacje potwierdzone, przyjęte decyzje, założenia oraz kwestie wymagające dalszego wyjaśnienia. Dzięki temu możliwe jest przekazywanie wiedzy między poszczególnymi czatami bez konieczności odtwarzania całej historii projektu. Rolą centralnego wątku jest zarządzanie wiedzą, a nie przejmowanie zadań powierzonych pozostałym czatom.",
+    "summary": "Podczas realizacji długotrwałego projektu prowadzonego w kilku oddzielnych czatach warto wyznaczyć jeden centralny wątek służący do gromadzenia i porządkowania najważniejszych ustaleń. Powinien on rozróżniać informacje potwierdzone, przyjęte decyzje, założenia oraz kwestie wymagające dalszego wyjaśnienia. Dzięki temu możliwe jest przekazywanie wiedzy między poszczególnymi czatami bez konieczności odtwarzania całej historii projektu. Rolą centralnego wątku jest zarządzanie wiedzą, a nie przejmowanie zadań powierzonych pozostałym czatom."
+  },
+  {
+    "id": "notatka-0fd98a813ed1d9fc024c",
+    "k": "c",
+    "title": "Centrum wiedzy",
+    "text": "Centrum wiedzy to uporządkowany zbiór dokumentów, materiałów źródłowych, notatek i ustaleń dotyczących określonego tematu lub projektu. Może stanowić wspólne źródło informacji wykorzystywane przez użytkownika oraz współpracujące z nim modele. Gromadzenie wiedzy w jednym miejscu ułatwia zachowanie spójności informacji, ich aktualizowanie oraz ponowne wykorzystanie w kolejnych zadaniach.",
+    "summary": "Centrum wiedzy to uporządkowany zbiór dokumentów, materiałów źródłowych, notatek i ustaleń dotyczących określonego tematu lub projektu. Może stanowić wspólne źródło informacji wykorzystywane przez użytkownika oraz współpracujące z nim modele. Gromadzenie wiedzy w jednym miejscu ułatwia zachowanie spójności informacji, ich aktualizowanie oraz ponowne wykorzystanie w kolejnych zadaniach."
   }
 ]
