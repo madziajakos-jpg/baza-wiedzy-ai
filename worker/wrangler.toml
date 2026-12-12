@@ -5,7 +5,7 @@ workers_dev = true
 
 [vars]
 MONTHLY_BUDGET_USD = "1.00"
-PAID_LAUNCH_INVITE_HASH = "96eb77d9accb68a20347db5386a3dd00ea3c1501fb12c7439ec28f73d31d5c42"
+PAID_LAUNCH_INVITE_HASH = "96eb77d9accb68a20347db5386a3dd00ea3c1501fb12c7439ec28f73d31d5c42,212acdaf2f41a4fb6de2a795aa7e4f909f9c23b415711cbed1cf9c43efc7f8b2"
 
 # KV na licznik wydatków i limit zapytań (id uzupełnione po `wrangler kv namespace create BUDGET`)
 [[kv_namespaces]]
